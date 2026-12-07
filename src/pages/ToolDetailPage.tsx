@@ -1,0 +1,63 @@
+import React from 'react';
+import { ToolPageLayout } from '../components/ToolPageLayout';
+import { getToolBySlug } from '../data/tools';
+import { NotFoundPage } from './NotFoundPage';
+
+import { ProfitMarginCalculator } from '../tools/ProfitMarginCalculator';
+import { ProfitLossCalculator } from '../tools/ProfitLossCalculator';
+import { BreakEvenCalculator } from '../tools/BreakEvenCalculator';
+import { ProductPricingCalculator } from '../tools/ProductPricingCalculator';
+import { MarkupCalculator } from '../tools/MarkupCalculator';
+import { DiscountCalculator } from '../tools/DiscountCalculator';
+import { CashFlowCalculator } from '../tools/CashFlowCalculator';
+import { BusinessLoanEmiCalculator } from '../tools/BusinessLoanEmiCalculator';
+import { RevenueCalculator } from '../tools/RevenueCalculator';
+import { BusinessBudgetPlanner } from '../tools/BusinessBudgetPlanner';
+import { EmployeeSalaryCalculator } from '../tools/EmployeeSalaryCalculator';
+import { FreelanceHourlyRateCalculator } from '../tools/FreelanceHourlyRateCalculator';
+import { InvoiceGenerator } from '../tools/InvoiceGenerator';
+import { QuotationGenerator } from '../tools/QuotationGenerator';
+import { BusinessNameGenerator } from '../tools/BusinessNameGenerator';
+import { BarcodeGenerator } from '../tools/BarcodeGenerator';
+import { BusinessQrGenerator } from '../tools/BusinessQrGenerator';
+import { BusinessExpenseTracker } from '../tools/BusinessExpenseTracker';
+
+const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
+  'profit-margin-calculator': ProfitMarginCalculator,
+  'profit-loss-calculator': ProfitLossCalculator,
+  'break-even-calculator': BreakEvenCalculator,
+  'product-pricing-calculator': ProductPricingCalculator,
+  'markup-calculator': MarkupCalculator,
+  'discount-calculator': DiscountCalculator,
+  'cash-flow-calculator': CashFlowCalculator,
+  'business-loan-emi-calculator': BusinessLoanEmiCalculator,
+  'revenue-calculator': RevenueCalculator,
+  'business-budget-planner': BusinessBudgetPlanner,
+  'employee-salary-calculator': EmployeeSalaryCalculator,
+  'freelance-hourly-rate-calculator': FreelanceHourlyRateCalculator,
+  'invoice-generator': InvoiceGenerator,
+  'quotation-generator': QuotationGenerator,
+  'business-name-generator': BusinessNameGenerator,
+  'barcode-generator': BarcodeGenerator,
+  'business-qr-generator': BusinessQrGenerator,
+  'business-expense-tracker': BusinessExpenseTracker,
+};
+
+interface ToolDetailPageProps {
+  slug: string;
+}
+
+export const ToolDetailPage: React.FC<ToolDetailPageProps> = ({ slug }) => {
+  const tool = getToolBySlug(slug);
+  const ToolComponent = TOOL_COMPONENTS[slug];
+
+  if (!tool || !ToolComponent) {
+    return <NotFoundPage />;
+  }
+
+  return (
+    <ToolPageLayout tool={tool}>
+      <ToolComponent />
+    </ToolPageLayout>
+  );
+};
