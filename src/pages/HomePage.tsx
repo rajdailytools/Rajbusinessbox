@@ -13,6 +13,12 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import {
+  AdsterraBanner300x250,
+  AdsterraBanner468x60,
+  AdsterraNativeBanner,
+  AdsterraSmartlinkCard,
+} from '../components/ads/AdsterraUnits';
 import { CategoryCard } from '../components/CategoryCard';
 import { ResilientImage } from '../components/ResilientImage';
 import { ToolCard } from '../components/ToolCard';
@@ -406,6 +412,11 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Adsterra Native Banner between Categories and Business Calculators */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <AdsterraNativeBanner />
+      </div>
+
       {/* ================================================================= */}
       {/* SECTION 6: BUSINESS CALCULATORS SECTION                           */}
       {/* ================================================================= */}
@@ -542,6 +553,11 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Adsterra 468x60 Horizontal Banner (Tablet/Desktop >= 640px only) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <AdsterraBanner468x60 />
+      </div>
 
       {/* ================================================================= */}
       {/* SECTION 9: WHY CHOOSE RAJBUSINESSBOX?                             */}
@@ -694,8 +710,18 @@ export const HomePage: React.FC = () => {
               </article>
             ))}
           </div>
+
+          {/* Clearly labeled optional Sponsored Smartlink */}
+          <div className="mt-8">
+            <AdsterraSmartlinkCard />
+          </div>
         </div>
       </section>
+
+      {/* Adsterra 300x250 Content Banner between Business Guides and FAQs */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <AdsterraBanner300x250 />
+      </div>
 
       {/* ================================================================= */}
       {/* SECTION 12: FREQUENTLY ASKED QUESTIONS                            */}

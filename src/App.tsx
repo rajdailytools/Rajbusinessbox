@@ -1,5 +1,9 @@
 import React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import {
+  AdsterraResponsiveHeaderBanner,
+  AdsterraSocialBar,
+} from './components/ads/AdsterraUnits';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -21,8 +25,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <AdsterraSocialBar />
       <div className="min-h-screen flex flex-col bg-[#F5F8FF] text-[#172033] dark:bg-[#101827] dark:text-[#F1F5F9] transition-colors duration-150">
         <Header theme={theme} onToggleTheme={toggleTheme} />
+        <AdsterraResponsiveHeaderBanner />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />

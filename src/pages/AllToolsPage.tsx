@@ -1,6 +1,10 @@
 import React, { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ChevronRight, Search, X } from 'lucide-react';
+import {
+  AdsterraBanner160x300,
+  AdsterraSmartlinkCard,
+} from '../components/ads/AdsterraUnits';
 import { ToolCard } from '../components/ToolCard';
 import { CATEGORIES, TOOLS, ToolCategoryId } from '../data/tools';
 import { useSEO } from '../hooks/useSEO';
@@ -130,30 +134,40 @@ export const AllToolsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Results Grid */}
-      {filteredTools.length === 0 ? (
-        <div className="p-12 rounded-2xl bg-white dark:bg-[#1B2940] border border-[#E3EAF4] dark:border-slate-700/80 text-center">
-          <p className="text-base font-bold text-[#172033] dark:text-white">
-            No business tools match your current filter
-          </p>
-          <p className="mt-1.5 text-sm text-[#68758A] dark:text-slate-400">
-            Reset your search keyword or switch back to All Tools to view all 18 utilities.
-          </p>
-          <button
-            type="button"
-            onClick={() => setSearchParams({}, { replace: true })}
-            className="mt-5 h-10 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-white text-sm font-semibold cursor-pointer"
-          >
-            Reset Filters
-          </button>
+      {/* Results Grid + Desktop Sidebar */}
+      <div className="flex flex-col xl:flex-row gap-6 items-start">
+        <div className="flex-1 min-w-0 w-full">
+          {filteredTools.length === 0 ? (
+            <div className="p-12 rounded-2xl bg-white dark:bg-[#1B2940] border border-[#E3EAF4] dark:border-slate-700/80 text-center">
+              <p className="text-base font-bold text-[#172033] dark:text-white">
+                No business tools match your current filter
+              </p>
+              <p className="mt-1.5 text-sm text-[#68758A] dark:text-slate-400">
+                Reset your search keyword or switch back to All Tools to view all 18 utilities.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchParams({}, { replace: true })}
+                className="mt-5 h-10 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-white text-sm font-semibold cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
+
+        {/* Desktop Sidebar (xl >= 1280px) */}
+        <div className="hidden xl:flex flex-col gap-5 w-[166px] shrink-0 sticky top-20 self-start">
+          <AdsterraBanner160x300 />
+          <AdsterraSmartlinkCard compact />
         </div>
-      )}
+      </div>
     </div>
   );
 };
