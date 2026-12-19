@@ -5,17 +5,19 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-brand-primary: #1D4ED8;
-  --color-brand-secondary: #2563EB;
-  --color-brand-accent: #F59E0B;
-  --color-brand-highlight: #FCD34D;
-  --color-surface-bg: #F5F8FF;
+  /* Royal Navy, Business Blue, Premium Gold & Emerald Theme */
+  --color-brand-primary: #14213D;
+  --color-brand-secondary: #1D3557;
+  --color-brand-accent: #D4A017;
+  --color-brand-highlight: #EAB308;
+  --color-brand-emerald: #059669;
+  --color-surface-bg: #F4F7FB;
   --color-surface-card: #FFFFFF;
-  --color-ink-main: #172033;
-  --color-ink-muted: #68758A;
-  --color-line-subtle: #E3EAF4;
-  --color-dark-bg: #101827;
-  --color-dark-card: #1B2940;
+  --color-ink-main: #14213D;
+  --color-ink-muted: #64748B;
+  --color-line-subtle: #E2E8F0;
+  --color-dark-bg: #0B1220;
+  --color-dark-card: #131E33;
 }
 
 @layer base {
@@ -43,7 +45,7 @@
 @media print {
   body {
     background: #ffffff !important;
-    color: #172033 !important;
+    color: #14213D !important;
   }
   .no-print {
     display: none !important;

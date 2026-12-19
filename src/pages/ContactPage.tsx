@@ -93,7 +93,7 @@ ${trimmedMessage}`;
           Contact RajBusinessBox
         </h1>
         <p className="mt-2.5 text-base text-[#68758A] dark:text-slate-300 max-w-2xl">
-          Have a suggestion for improving one of our 18 tools, or spotted a formula edge case? Use the validated form below to prepare your inquiry.
+          Have a suggestion for improving one of our business tools, or spotted a formula edge case? Use the validated form below to prepare your inquiry.
         </p>
       </header>
 

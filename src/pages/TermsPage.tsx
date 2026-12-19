@@ -50,7 +50,7 @@ export const TermsPage: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-[#172033] dark:text-white">2. Permitted Use of Tools</h2>
           <p>
-            You may use all 18 business calculators, financial planners, invoice and quotation generators, barcode and
+            You may use all free business calculators, financial planners, invoice and quotation generators, barcode and
             QR code makers, and expense tracking utilities for personal, educational, and commercial business workflows.
             Automated scraping, abusive traffic, or attempting to disrupt platform availability is prohibited.
           </p>

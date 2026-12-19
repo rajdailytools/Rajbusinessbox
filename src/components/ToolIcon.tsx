@@ -4,29 +4,39 @@ import {
   BadgePercent,
   BarChart3,
   Barcode,
+  Building2,
   Clock,
   FileCheck2,
   FileText,
+  Grid2x2,
+  Handshake,
   Landmark,
+  Megaphone,
+  Package,
   Percent,
   PieChart,
   QrCode,
+  Receipt,
+  Repeat,
+  Rocket,
   Scale,
+  ShoppingBag,
   Sparkles,
   Tag,
+  Target,
   TrendingUp,
   Users,
   Wallet,
   Waves,
 } from 'lucide-react';
-import { ToolDefinition } from '../data/tools';
+import { ToolIconName } from '../data/toolTypes';
 
 interface ToolIconProps {
-  name: ToolDefinition['iconName'];
+  name: ToolIconName;
   className?: string;
 }
 
-const ICON_MAP = {
+const ICON_MAP: Record<ToolIconName, React.ComponentType<{ className?: string }>> = {
   Percent,
   TrendingUp,
   Scale,
@@ -45,6 +55,16 @@ const ICON_MAP = {
   Barcode,
   QrCode,
   Wallet,
+  Rocket,
+  Target,
+  Receipt,
+  Handshake,
+  Megaphone,
+  Repeat,
+  Package,
+  ShoppingBag,
+  Building2,
+  Grid2x2,
 };
 
 export const ToolIcon: React.FC<ToolIconProps> = ({ name, className = 'w-5 h-5' }) => {

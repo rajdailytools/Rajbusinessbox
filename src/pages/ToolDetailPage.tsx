@@ -21,6 +21,16 @@ import { BusinessNameGenerator } from '../tools/BusinessNameGenerator';
 import { BarcodeGenerator } from '../tools/BarcodeGenerator';
 import { BusinessQrGenerator } from '../tools/BusinessQrGenerator';
 import { BusinessExpenseTracker } from '../tools/BusinessExpenseTracker';
+import { BusinessStartupCostCalculator } from '../tools/BusinessStartupCostCalculator';
+import { BusinessRoiCalculator } from '../tools/BusinessRoiCalculator';
+import { SalesTaxEstimator } from '../tools/SalesTaxEstimator';
+import { SalesCommissionCalculator } from '../tools/SalesCommissionCalculator';
+import { CacCalculator } from '../tools/CacCalculator';
+import { ClvCalculator } from '../tools/ClvCalculator';
+import { InventoryTurnoverCalculator } from '../tools/InventoryTurnoverCalculator';
+import { EcommerceProfitCalculator } from '../tools/EcommerceProfitCalculator';
+import { BusinessValuationEstimator } from '../tools/BusinessValuationEstimator';
+import { SwotAnalysisGenerator } from '../tools/SwotAnalysisGenerator';
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'profit-margin-calculator': ProfitMarginCalculator,
@@ -41,6 +51,16 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'barcode-generator': BarcodeGenerator,
   'business-qr-generator': BusinessQrGenerator,
   'business-expense-tracker': BusinessExpenseTracker,
+  'business-startup-cost-calculator': BusinessStartupCostCalculator,
+  'business-roi-calculator': BusinessRoiCalculator,
+  'sales-tax-estimator': SalesTaxEstimator,
+  'sales-commission-calculator': SalesCommissionCalculator,
+  'cac-calculator': CacCalculator,
+  'clv-calculator': ClvCalculator,
+  'inventory-turnover-calculator': InventoryTurnoverCalculator,
+  'ecommerce-profit-calculator': EcommerceProfitCalculator,
+  'business-valuation-estimator': BusinessValuationEstimator,
+  'swot-analysis-generator': SwotAnalysisGenerator,
 };
 
 interface ToolDetailPageProps {
