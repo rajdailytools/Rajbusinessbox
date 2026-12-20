@@ -196,9 +196,9 @@ export const CategoryCarousel: React.FC = () => {
                     e.preventDefault();
                   }
                 }}
-                className={`group/card flex flex-col items-center text-center justify-between w-[118px] sm:w-[178px] md:w-[196px] lg:w-[216px] shrink-0 p-2.5 sm:p-4 rounded-2xl bg-gradient-to-b ${cat.cardGradient} border-2 ${cat.cardBorder} shadow-[0_8px_22px_-12px_rgba(126,34,206,0.22)] hover:-translate-y-1 hover:shadow-[0_14px_26px_-10px_rgba(147,51,234,0.3)] transition-all duration-200`}
+                className={`group/card flex flex-col items-center text-center justify-between w-[144px] sm:w-[198px] md:w-[216px] lg:w-[232px] shrink-0 p-3 sm:p-4 rounded-2xl bg-gradient-to-b ${cat.cardGradient} border-2 ${cat.cardBorder} shadow-[0_8px_22px_-12px_rgba(126,34,206,0.22)] hover:-translate-y-1 hover:shadow-[0_14px_26px_-10px_rgba(147,51,234,0.3)] transition-all duration-200`}
               >
-                <div className="w-16 h-16 sm:w-22 sm:h-22 rounded-2xl overflow-hidden bg-white/80 dark:bg-[#0B0E1D]/60 shadow-inner border border-white/80 dark:border-slate-700/60 shrink-0 mb-2 sm:mb-3">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-white/85 dark:bg-[#0B0E1D]/60 shadow-inner border border-white/80 dark:border-slate-700/60 shrink-0 mb-2.5">
                   <CategoryIllustration3D
                     slug={cat.slug}
                     alt={cat.name}
@@ -206,10 +206,15 @@ export const CategoryCarousel: React.FC = () => {
                   />
                 </div>
                 <div className="flex-1 flex flex-col justify-between w-full">
-                  <h3 className="text-[11px] sm:text-sm font-extrabold leading-snug text-[#172554] dark:text-white group-hover/card:text-[#7E22CE] dark:group-hover/card:text-[#C084FC] transition-colors line-clamp-2">
-                    {cat.name}
-                  </h3>
-                  <p className={`mt-1.5 font-numeric text-[10px] sm:text-xs font-bold ${cat.countColor}`}>
+                  <div>
+                    <h3 className="text-[11px] sm:text-sm font-extrabold leading-snug text-[#172554] dark:text-white group-hover/card:text-[#7E22CE] dark:group-hover/card:text-[#C084FC] transition-colors line-clamp-2">
+                      {cat.name}
+                    </h3>
+                    <p className="mt-1 text-[10px] sm:text-[11px] leading-snug text-[#64748B] dark:text-slate-300 line-clamp-2">
+                      {cat.shortDescription}
+                    </p>
+                  </div>
+                  <p className={`mt-2 font-numeric text-[10px] sm:text-xs font-bold ${cat.countColor}`}>
                     {count} {count === 1 ? 'Tool' : 'Tools'}
                   </p>
                 </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ExternalLink } from 'lucide-react';
+import { PUBLISHED_TOOLS } from '../../data/tools';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import {
   ADSTERRA_BANNERS,
@@ -56,7 +57,7 @@ export const AdsterraBanner728x90: React.FC<{ className?: string }> = ({ classNa
 export const AdsterraResponsiveHeaderBanner: React.FC = () => {
   const isDesktopLeaderboard = useMediaQuery('(min-width: 768px)');
   return (
-    <div className="no-print w-full border-b border-[#E3EAF4]/70 dark:border-slate-800/70 bg-[#F5F8FF] dark:bg-[#101827] py-3 px-4 overflow-hidden">
+    <div className="no-print w-full py-2 px-2 overflow-hidden">
       <div className="max-w-7xl mx-auto flex justify-center">
         {isDesktopLeaderboard ? (
           <AdsterraBannerFrame config={ADSTERRA_BANNERS.banner728x90} />
@@ -103,9 +104,9 @@ export const AdsterraNativeBanner: React.FC<{ className?: string }> = ({ classNa
       data-adsterra-unit="adsterra-native"
       className={`no-print w-full max-w-full overflow-hidden ${className}`}
     >
-      <div className="rounded-2xl bg-white dark:bg-[#1B2940] border border-[#E3EAF4] dark:border-slate-700/80 p-4 sm:p-5">
-        <div className="text-[11px] font-medium text-[#68758A] dark:text-slate-400 mb-3 select-none">
-          Sponsored Content
+      <div className="rounded-2xl bg-white/95 dark:bg-[#161A33] border border-[#E9D5FF] dark:border-slate-700/80 p-4 sm:p-5 shadow-sm">
+        <div className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B] dark:text-slate-400 mb-3 select-none">
+          Advertisement
         </div>
         <div ref={wrapperRef} className="w-full min-h-[100px] overflow-hidden">
           <div id={ADSTERRA_NATIVE.containerId} />
@@ -151,26 +152,26 @@ export const AdsterraSmartlinkCard: React.FC<{ compact?: boolean; className?: st
 
   return (
     <aside
-      aria-label="Sponsored Business Resource"
+      aria-label="Advertisement"
       data-adsterra-unit="adsterra-smartlink"
-      className={`no-print p-5 rounded-2xl bg-white dark:bg-[#1B2940] border border-[#E3EAF4] dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${className}`}
+      className={`no-print p-5 rounded-2xl bg-white/95 dark:bg-[#161A33] border border-[#E9D5FF] dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm ${className}`}
     >
       <div>
-        <div className="text-xs font-medium text-[#68758A] dark:text-slate-400">
-          Sponsored Resource &middot; External Partner
+        <div className="text-[11px] font-semibold uppercase tracking-wide text-[#64748B] dark:text-slate-400">
+          Advertisement &middot; External Partner
         </div>
-        <p className="mt-1 text-sm sm:text-base font-bold text-[#172033] dark:text-white">
+        <p className="mt-1 text-sm sm:text-base font-bold text-[#172554] dark:text-white">
           Discover Additional Offers &amp; Tools for Growing Businesses
         </p>
-        <p className="mt-0.5 text-xs sm:text-sm text-[#68758A] dark:text-slate-300">
-          Optional sponsored link opening in a new tab. Supports free access to all 18 RajBusinessBox tools.
+        <p className="mt-0.5 text-xs sm:text-sm text-[#64748B] dark:text-slate-300">
+          Optional sponsored link opening in a new tab. Supports free access to all {PUBLISHED_TOOLS.length} RajBusinessBox tools.
         </p>
       </div>
       <a
         href={ADSTERRA_SMARTLINK.url}
         target="_blank"
         rel="sponsored noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl border border-[#E3EAF4] dark:border-slate-700 bg-[#F5F8FF] dark:bg-[#101827] text-xs sm:text-sm font-semibold text-[#1D4ED8] dark:text-[#FCD34D] hover:border-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
+        className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full border border-[#E9D5FF] dark:border-slate-700 bg-[#FAF8FF] dark:bg-[#0B0E1D] text-xs sm:text-sm font-bold text-[#7E22CE] dark:text-[#C084FC] hover:border-[#9333EA] transition-colors whitespace-nowrap shrink-0"
       >
         <span>Visit Sponsored Link</span>
         <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

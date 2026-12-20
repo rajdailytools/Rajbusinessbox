@@ -13,6 +13,7 @@ import {
   AdsterraBanner300x250,
   AdsterraBanner468x60,
   AdsterraNativeBanner,
+  AdsterraResponsiveHeaderBanner,
   AdsterraSmartlinkCard,
 } from '../components/ads/AdsterraUnits';
 import { CategoryCarousel } from '../components/CategoryCarousel';
@@ -30,7 +31,7 @@ import {
 import { useCountryPreference } from '../hooks/useCountryPreference';
 import { useSEO } from '../hooks/useSEO';
 
-// Generated 3D flagship illustrations (single parallel batch)
+// Generated 3D flagship illustrations (preserved)
 const HERO_3D_IMAGE = '/src/assets/images/hero_businessman_3d_1797757484598.jpg';
 const OPS_3D_IMAGE = '/src/assets/images/ops_target_clipboard_3d_1797757486613.jpg';
 const ANALYTICS_3D_IMAGE = '/src/assets/images/analytics_dashboard_3d_1797757486170.jpg';
@@ -38,36 +39,46 @@ const ANALYTICS_3D_IMAGE = '/src/assets/images/analytics_dashboard_3d_1797757486
 const SHORTCUT_CARDS: {
   slug: Category15Slug;
   title: string;
+  subtitle: string;
   bg: string;
   textClass: string;
+  subClass: string;
   border: string;
 }[] = [
   {
     slug: 'startup-business-planning',
     title: 'Startup & Planning',
+    subtitle: 'Business plans & launch costs',
     bg: 'from-[#38BDF8] via-[#2563EB] to-[#1D4ED8]',
     textClass: 'text-white',
+    subClass: 'text-sky-100',
     border: 'border-sky-300/80',
   },
   {
     slug: 'business-finance-accounting',
     title: 'Finance & Accounting',
-    bg: 'from-[#FEF3C7] via-[#FDE68A] to-[#FCD34D]',
+    subtitle: 'Cash flow, EMI & P&L',
+    bg: 'from-[#FEF3C7] via-[#FDE68A] to-[#F59E0B]',
     textClass: 'text-[#172554]',
+    subClass: 'text-[#172554]/80',
     border: 'border-amber-300/90',
   },
   {
     slug: 'sales-crm-tools',
     title: 'Sales & CRM',
+    subtitle: 'Growth, quotes & commissions',
     bg: 'from-[#2DD4BF] via-[#0D9488] to-[#0F766E]',
     textClass: 'text-white',
+    subClass: 'text-teal-50',
     border: 'border-teal-300/80',
   },
   {
     slug: 'marketing-business-growth',
     title: 'Marketing & Growth',
+    subtitle: 'ROI, CAC & ad budgets',
     bg: 'from-[#FB7185] via-[#EC4899] to-[#DB2777]',
     textClass: 'text-white',
+    subClass: 'text-pink-50',
     border: 'border-pink-300/80',
   },
 ];
@@ -130,9 +141,59 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-6 sm:space-y-8 pb-10">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 space-y-6 sm:space-y-8 pb-8">
         {/* ================================================================= */}
-        {/* 2. HERO BANNER (Faithful to attached light-theme reference)       */}
+        {/* 2. TOP QUICK CATEGORY CARDS (IMMEDIATELY BELOW HEADER, NO AD!)    */}
+        {/* ================================================================= */}
+        <section aria-label="Popular Business Category Shortcuts" className="animate-fade-up">
+          <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3 px-0.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-5 rounded-full bg-gradient-to-b from-[#9333EA] to-[#F97316] shrink-0"
+              />
+              <span className="text-sm sm:text-base font-extrabold tracking-tight text-[#172554] dark:text-white truncate">
+                Popular Business Categories
+              </span>
+            </div>
+            <Link
+              to="/categories"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#7E22CE] dark:text-[#C084FC] hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>All 15</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            {SHORTCUT_CARDS.map((card) => (
+              <Link
+                key={card.slug}
+                to={`/all-tools?category=${card.slug}`}
+                className={`card-reflective group flex items-center gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-2xl bg-gradient-to-br ${card.bg} border ${card.border} shadow-[0_12px_26px_-14px_rgba(23,37,84,0.34)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 min-w-0`}
+              >
+                <div className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-white/92 shadow-md border border-white/80 shrink-0">
+                  <CategoryIllustration3D
+                    slug={card.slug}
+                    alt={card.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                  />
+                </div>
+                <div className="relative z-10 min-w-0">
+                  <span className={`block text-xs sm:text-sm lg:text-[15px] font-extrabold leading-tight ${card.textClass}`}>
+                    {card.title}
+                  </span>
+                  <span className={`hidden sm:block mt-0.5 text-[11px] font-medium leading-snug ${card.subClass} line-clamp-1`}>
+                    {card.subtitle}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ================================================================= */}
+        {/* 3. MAIN HERO BANNER (AFTER THE 4 QUICK CATEGORY CARDS)            */}
         {/* ================================================================= */}
         <section
           aria-label="Hero Banner"
@@ -148,9 +209,9 @@ export const HomePage: React.FC = () => {
             className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-purple-200/45 dark:bg-purple-500/15 blur-3xl"
           />
 
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center px-5 py-7 sm:px-10 sm:py-10 lg:py-8">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center px-5 py-6 sm:px-10 sm:py-9 lg:py-8">
             {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-4 z-10 text-left">
+            <div className="lg:col-span-6 space-y-3.5 sm:space-y-4 z-10 text-left">
               <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.14em] uppercase text-[#172554] dark:text-[#FCD34D]">
                 PLAN <span className="text-[#9333EA] mx-1">&bull;</span> FINANCE{' '}
                 <span className="text-[#F97316] mx-1">&bull;</span> MARKET{' '}
@@ -158,7 +219,7 @@ export const HomePage: React.FC = () => {
                 <span className="text-[#9333EA] mx-1">&bull;</span> GROW
               </p>
 
-              <h1 className="text-[2rem] sm:text-[2.75rem] lg:text-[3.15rem] font-extrabold tracking-tight leading-[1.08] text-[#172554] dark:text-white">
+              <h1 className="text-[1.85rem] sm:text-[2.65rem] lg:text-[3.1rem] font-extrabold tracking-tight leading-[1.09] text-[#172554] dark:text-white">
                 Free Online Business Tools &amp;{' '}
                 <span className="bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#9333EA] bg-clip-text text-transparent">
                   Calculators
@@ -167,13 +228,12 @@ export const HomePage: React.FC = () => {
 
               <p className="text-sm sm:text-base font-medium leading-relaxed text-[#475569] dark:text-slate-300 max-w-lg">
                 All-in-One Business Toolkit for Startups, Entrepreneurs, Freelancers and Companies.
-                Explore {PUBLISHED_TOOLS.length} free browser-side calculators across 10 countries.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   to="/all-tools"
-                  className="inline-flex items-center justify-center gap-2 h-12 px-6 sm:px-7 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-sm sm:text-base font-bold shadow-[0_10px_24px_-8px_rgba(234,88,12,0.55)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-6 sm:px-7 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-sm sm:text-base font-bold shadow-[0_10px_24px_-8px_rgba(234,88,12,0.55)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
                 >
                   <span>Explore Business Tools</span>
                   <ArrowRight className="w-4.5 h-4.5" />
@@ -187,7 +247,7 @@ export const HomePage: React.FC = () => {
                 <div className="rounded-2xl overflow-hidden shadow-[0_18px_38px_-18px_rgba(23,37,84,0.3)] border border-white/80 dark:border-slate-700/70 bg-white/60 dark:bg-[#161A33]">
                   <img
                     src={HERO_3D_IMAGE}
-                    alt="3D businessman working on a laptop with rising business analytics dashboard, checklist, and mini rocket"
+                    alt="3D businessman working on a laptop with rising business analytics dashboard, financial charts, checklist, plant, and books"
                     loading="eager"
                     decoding="async"
                     className="w-full aspect-[4/3] object-cover"
@@ -199,47 +259,14 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* ================================================================= */}
-        {/* 3. FOUR QUICK-ACCESS SHORTCUT CARDS                               */}
-        {/* ================================================================= */}
-        <section aria-label="Quick Access Shortcuts">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {SHORTCUT_CARDS.map((card) => (
-              <Link
-                key={card.slug}
-                to={`/all-tools?category=${card.slug}`}
-                className={`group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-r ${card.bg} border ${card.border} shadow-[0_10px_24px_-12px_rgba(23,37,84,0.28)] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 min-w-0`}
-              >
-                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-white/90 shadow-inner border border-white/80 shrink-0">
-                  <CategoryIllustration3D
-                    slug={card.slug}
-                    alt={card.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <span className={`text-xs sm:text-sm lg:text-base font-extrabold leading-tight ${card.textClass} line-clamp-2`}>
-                  {card.title}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* ================================================================= */}
-        {/* 4. GLOBAL SEARCH & COMBINED FILTERS                               */}
+        {/* 4. GLOBAL SEARCH & ADVANCED FILTERS                               */}
         {/* ================================================================= */}
         <section aria-label="Search Business Tools">
           <GlobalToolSearch initialCountry={preferredCountry} />
         </section>
 
         {/* ================================================================= */}
-        {/* 5. AD RESERVED AREA (Preserved existing Adsterra placement)       */}
-        {/* ================================================================= */}
-        <section aria-label="Sponsored" className="flex flex-col items-center gap-4">
-          <AdsterraNativeBanner />
-        </section>
-
-        {/* ================================================================= */}
-        {/* 6. POPULAR BUSINESS CATEGORIES (Auto Slow Infinite Carousel)      */}
+        {/* 5. POPULAR BUSINESS CATEGORIES CAROUSEL (ALL 15, AUTO INFINITE)   */}
         {/* ================================================================= */}
         <section aria-labelledby="popular-cats-heading" className="pt-1">
           <div className="flex items-center justify-between gap-3 mb-3.5">
@@ -268,7 +295,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* ================================================================= */}
-        {/* 7. EXPLORE BUSINESS TOOLS BY COUNTRY (10 circular flag cards)     */}
+        {/* 6. INTERNATIONAL COUNTRY SECTION (10 Countries)                   */}
         {/* ================================================================= */}
         <section id="explore-by-country" aria-labelledby="countries-home-heading" className="pt-1">
           <div className="flex items-center justify-between gap-3 mb-3.5">
@@ -320,10 +347,9 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* ================================================================= */}
-        {/* 8. MANAGE OPERATIONS  +  9. BUSINESS ANALYTICS & REPORTS          */}
+        {/* 7. BUSINESS OPERATIONS  +  8. BUSINESS ANALYTICS & REPORTS        */}
         {/* ================================================================= */}
         <section aria-label="Business Operations and Analytics" className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          {/* 8. Manage Your Business Operations */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#E0F2FE] via-[#EFF6FF] to-[#FFFFFF] dark:from-[#0E1E38] dark:to-[#161A33] border border-sky-200 dark:border-sky-800/60 shadow-[0_12px_30px_-18px_rgba(37,99,235,0.3)] p-5 sm:p-6 flex items-center gap-4 sm:gap-5">
             <div className="w-28 h-24 sm:w-40 sm:h-32 rounded-2xl overflow-hidden bg-white/75 border border-white shrink-0 shadow-sm">
               <img
@@ -350,7 +376,6 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* 9. Business Analytics & Reports */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F3E8FF] via-[#FAF5FF] to-[#FFFFFF] dark:from-[#21133C] dark:to-[#161A33] border border-[#E9D5FF] dark:border-purple-800/60 shadow-[0_12px_30px_-18px_rgba(147,51,234,0.3)] p-5 sm:p-6 flex items-center gap-4 sm:gap-5">
             <div className="w-28 h-24 sm:w-40 sm:h-32 rounded-2xl overflow-hidden bg-white/75 border border-white shrink-0 shadow-sm">
               <img
@@ -379,7 +404,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* ================================================================= */}
-        {/* 10. WHY CHOOSE RAJBUSINESSBOX (4 clean trust cards)               */}
+        {/* 9. WHY CHOOSE RAJBUSINESSBOX                                      */}
         {/* ================================================================= */}
         <section
           aria-labelledby="why-choose-heading"
@@ -428,7 +453,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* ================================================================= */}
-        {/* 11. FEATURED BUSINESS TOOLS                                       */}
+        {/* 10. FEATURED BUSINESS TOOLS                                       */}
         {/* ================================================================= */}
         <section id="featured-tools" aria-labelledby="featured-heading" className="pt-1">
           <div className="flex items-center justify-between gap-3 mb-3.5">
@@ -483,16 +508,11 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* Preserved Adsterra 468x60 Horizontal Banner */}
-        <div className="flex justify-center pt-2">
-          <AdsterraBanner468x60 />
-        </div>
-
         {/* ================================================================= */}
-        {/* 12. RECENTLY ADDED TOOLS (Real published new tools only)          */}
+        {/* 11. RECENTLY ADDED TOOLS (Real published new tools only)          */}
         {/* ================================================================= */}
         {recentlyAddedTools.length > 0 && (
-          <section id="recently-added" aria-labelledby="recent-heading" className="pt-2">
+          <section id="recently-added" aria-labelledby="recent-heading" className="pt-1">
             <div className="flex items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2.5 min-w-0">
                 <Calculator className="w-5 h-5 text-[#9333EA] shrink-0" aria-hidden="true" />
@@ -520,13 +540,28 @@ export const HomePage: React.FC = () => {
           </section>
         )}
 
-        {/* Preserved Adsterra 300x250 & Smartlink placements */}
-        <div className="space-y-6 pt-2">
-          <div className="flex justify-center">
-            <AdsterraBanner300x250 />
+        {/* ================================================================= */}
+        {/* 12. LOWER ADVERTISEMENT AREAS (BEFORE FOOTER ONLY)                */}
+        {/* ================================================================= */}
+        <section aria-label="Advertisements" className="no-print space-y-5 pt-2">
+          {/* Ad Zone 1: Responsive 468x60 (sm+) / 300x250 (mobile) */}
+          <div className="rounded-2xl bg-white/75 dark:bg-[#161A33]/75 border border-[#E9D5FF] dark:border-slate-800 px-3 py-4 flex flex-col items-center justify-center gap-4 min-h-[120px] overflow-hidden">
+            <AdsterraBanner468x60 />
+            <div className="sm:hidden flex justify-center w-full">
+              <AdsterraBanner300x250 />
+            </div>
           </div>
+
+          {/* Ad Zone 2: Native Ad Unit after Recently Added Tools */}
+          <AdsterraNativeBanner />
+
+          {/* Ad Zone 3: Responsive 728x90 / 320x50 + Smartlink before Footer */}
+          <div className="rounded-2xl bg-white/75 dark:bg-[#161A33]/75 border border-[#E9D5FF] dark:border-slate-800 px-3 py-4 flex flex-col items-center justify-center min-h-[100px] overflow-hidden">
+            <AdsterraResponsiveHeaderBanner />
+          </div>
+
           <AdsterraSmartlinkCard />
-        </div>
+        </section>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import {
   AdsterraResponsiveHeaderBanner,
   AdsterraSocialBar,
@@ -32,6 +32,16 @@ const CategorySlugRedirect: React.FC = () => {
   return <Navigate to={slug ? `/all-tools?category=${encodeURIComponent(slug)}` : '/categories'} replace />;
 };
 
+const TopHeaderAdExceptHome: React.FC = () => {
+  const { pathname } = useLocation();
+  if (pathname === '/') return null;
+  return (
+    <div className="no-print w-full border-b border-[#E9D5FF]/70 dark:border-slate-800/70 bg-white/50 dark:bg-[#0D0F1E]/60">
+      <AdsterraResponsiveHeaderBanner />
+    </div>
+  );
+};
+
 export default function App() {
   const { theme, toggleTheme } = useTheme();
 
@@ -43,7 +53,7 @@ export default function App() {
           <AdsterraSocialBar />
           <div className="min-h-screen flex flex-col text-[#172554] dark:text-[#F1F5F9] transition-colors duration-150 pb-24 md:pb-0">
             <Header theme={theme} onToggleTheme={toggleTheme} />
-            <AdsterraResponsiveHeaderBanner />
+            <TopHeaderAdExceptHome />
             <main className="flex-1">
               <Routes>
                 <Route path="/" element={<HomePage />} />

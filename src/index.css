@@ -100,8 +100,38 @@
   animation: float-slow 5.5s ease-in-out infinite;
 }
 
+@keyframes fade-up-soft {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-soft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft reflective surface sheen for top quick category cards */
+.card-reflective {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-reflective::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0) 62%);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-slow {
+  .animate-float-slow,
+  .animate-fade-up {
     animation: none !important;
   }
 }
