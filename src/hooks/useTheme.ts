@@ -9,8 +9,8 @@ export function useTheme() {
     if (typeof window === 'undefined') return 'light';
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-      if (stored === 'light' || stored === 'dark') return stored;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (stored === 'dark' || stored === 'light') return stored;
+      return 'light';
     } catch {
       return 'light';
     }

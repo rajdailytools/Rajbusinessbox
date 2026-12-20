@@ -26,6 +26,8 @@ function addEntry(entry: SitemapEntry) {
 // 1. Public core & legal pages
 addEntry({ loc: `${SITE_DOMAIN}/`, lastmod: TODAY, changefreq: 'weekly', priority: '1.0' });
 addEntry({ loc: `${SITE_DOMAIN}/all-tools`, lastmod: TODAY, changefreq: 'weekly', priority: '0.9' });
+addEntry({ loc: `${SITE_DOMAIN}/categories`, lastmod: TODAY, changefreq: 'weekly', priority: '0.9' });
+addEntry({ loc: `${SITE_DOMAIN}/countries`, lastmod: TODAY, changefreq: 'weekly', priority: '0.85' });
 addEntry({ loc: `${SITE_DOMAIN}/about`, lastmod: TODAY, changefreq: 'monthly', priority: '0.7' });
 addEntry({ loc: `${SITE_DOMAIN}/contact`, lastmod: TODAY, changefreq: 'monthly', priority: '0.6' });
 addEntry({ loc: `${SITE_DOMAIN}/privacy-policy`, lastmod: TODAY, changefreq: 'yearly', priority: '0.4' });

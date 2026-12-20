@@ -1,4 +1,5 @@
 import { ALL_COUNTRY_CODES, CountryCode } from './countries';
+import { MISSING_TOOLS_8 } from './missingTools8';
 import { NEW_TOOLS } from './newTools';
 import {
   BusinessType,
@@ -1188,7 +1189,7 @@ const ENRICHED_LEGACY_TOOLS: ToolDefinition[] = LEGACY_TOOLS.map((base) => {
   };
 });
 
-export const TOOLS: ToolDefinition[] = [...ENRICHED_LEGACY_TOOLS, ...NEW_TOOLS];
+export const TOOLS: ToolDefinition[] = [...ENRICHED_LEGACY_TOOLS, ...NEW_TOOLS, ...MISSING_TOOLS_8];
 
 export const PUBLISHED_TOOLS: ToolDefinition[] = TOOLS.filter((t) => t.status === 'published');
 

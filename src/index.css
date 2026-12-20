@@ -5,19 +5,35 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Royal Navy, Business Blue, Premium Gold & Emerald Theme */
-  --color-brand-primary: #14213D;
-  --color-brand-secondary: #1D3557;
-  --color-brand-accent: #D4A017;
+  /* Final Light-Theme Brand Palette */
+  --color-pearl-white: #FFFFFF;
+  --color-soft-lavender: #F3E8FF;
+  --color-light-purple: #EDE9FE;
+  --color-electric-violet: #9333EA;
+  --color-royal-purple: #7E22CE;
+  --color-pastel-pink: #FCE7F3;
+  --color-sky-pastel: #E0F2FE;
+  --color-electric-blue: #2563EB;
+  --color-premium-gold: #EAB308;
+  --color-cta-orange: #F97316;
+  --color-cta-orange-dark: #EA580C;
+  --color-ink-navy: #172554;
+  --color-ink-secondary: #64748B;
+  --color-border-lavender: #E9D5FF;
+
+  /* Backwards-compatible semantic aliases */
+  --color-brand-primary: #172554;
+  --color-brand-secondary: #2563EB;
+  --color-brand-accent: #9333EA;
   --color-brand-highlight: #EAB308;
   --color-brand-emerald: #059669;
-  --color-surface-bg: #F4F7FB;
+  --color-surface-bg: #FAF8FF;
   --color-surface-card: #FFFFFF;
-  --color-ink-main: #14213D;
+  --color-ink-main: #172554;
   --color-ink-muted: #64748B;
-  --color-line-subtle: #E2E8F0;
-  --color-dark-bg: #0B1220;
-  --color-dark-card: #131E33;
+  --color-line-subtle: #E9D5FF;
+  --color-dark-bg: #0D0F1E;
+  --color-dark-card: #161A33;
 }
 
 @layer base {
@@ -26,13 +42,29 @@
     scroll-behavior: smooth;
   }
 
-  h1, h2, h3, h4 {
-    text-wrap: balance;
+  body {
+    background-color: #FAF8FF;
+    background-image:
+      radial-gradient(at 0% 0%, #E0F2FE 0px, transparent 42%),
+      radial-gradient(at 100% 0%, #F3E8FF 0px, transparent 42%),
+      radial-gradient(at 50% 45%, #FCE7F3 0px, transparent 50%),
+      radial-gradient(at 0% 100%, #EDE9FE 0px, transparent 45%);
+    background-attachment: fixed;
+    color: #172554;
   }
 
-  /* Optical compensation for dark mode body copy */
   .dark body {
+    background-color: #0B0E1D;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 45%),
+      radial-gradient(at 100% 0%, rgba(147, 51, 234, 0.18) 0px, transparent 45%),
+      radial-gradient(at 50% 80%, rgba(126, 34, 206, 0.10) 0px, transparent 50%);
+    color: #F1F5F9;
     letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
   }
 }
 
@@ -41,11 +73,54 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Smooth print formatting for Invoice & Quotation documents */
+/* Soft glass surface helpers */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .glass-surface {
+  background: rgba(15, 19, 40, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Hero gentle floating illustration */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth print formatting for Invoice, Quotation & Plan documents */
 @media print {
   body {
     background: #ffffff !important;
-    color: #14213D !important;
+    background-image: none !important;
+    color: #172554 !important;
   }
   .no-print {
     display: none !important;

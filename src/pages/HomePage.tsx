@@ -1,14 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Calculator,
-  CheckCircle2,
-  ChevronDown,
-  FileText,
+  Crown,
   Globe,
-  Lock,
-  Sparkles,
+  ShieldCheck,
+  Users,
+  Zap,
 } from 'lucide-react';
 import {
   AdsterraBanner300x250,
@@ -16,59 +15,72 @@ import {
   AdsterraNativeBanner,
   AdsterraSmartlinkCard,
 } from '../components/ads/AdsterraUnits';
-import { CategoryCard } from '../components/CategoryCard';
-import { CountryGrid } from '../components/CountryGrid';
+import { CategoryCarousel } from '../components/CategoryCarousel';
+import { CategoryIllustration3D } from '../components/CategoryIllustration3D';
 import { GlobalToolSearch } from '../components/GlobalToolSearch';
-import { ResilientImage } from '../components/ResilientImage';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
+import { Category15Slug } from '../data/categories15';
 import { COUNTRIES } from '../data/countries';
 import {
-  CATEGORIES,
   PUBLISHED_TOOLS,
-  getFeaturedTools,
-  getPopularTools,
   getRecentlyAddedTools,
+  getToolBySlug,
 } from '../data/tools';
-import { DETAILED_CATEGORIES } from '../data/toolTypes';
 import { useCountryPreference } from '../hooks/useCountryPreference';
 import { useSEO } from '../hooks/useSEO';
 
-const VISUAL_WORKSPACE = '/src/assets/images/hero_business_workspace_1796561793052.jpg';
-const VISUAL_GROWTH = '/src/assets/images/hero_business_growth_1796561793885.jpg';
-const VISUAL_ANALYTICS = '/src/assets/images/hero_business_analytics_1796561795518.jpg';
+// Generated 3D flagship illustrations (single parallel batch)
+const HERO_3D_IMAGE = '/src/assets/images/hero_businessman_3d_1797757484598.jpg';
+const OPS_3D_IMAGE = '/src/assets/images/ops_target_clipboard_3d_1797757486613.jpg';
+const ANALYTICS_3D_IMAGE = '/src/assets/images/analytics_dashboard_3d_1797757486170.jpg';
 
-const HOMEPAGE_FAQS = [
+const SHORTCUT_CARDS: {
+  slug: Category15Slug;
+  title: string;
+  bg: string;
+  textClass: string;
+  border: string;
+}[] = [
   {
-    question: `Are all ${PUBLISHED_TOOLS.length} business tools on RajBusinessBox free to use?`,
-    answer:
-      'Yes. Every calculator, startup planner, financial estimator, PDF invoice and quotation generator, SWOT matrix maker, barcode and QR code tool, and expense tracker on RajBusinessBox is completely free with no account registration required.',
+    slug: 'startup-business-planning',
+    title: 'Startup & Planning',
+    bg: 'from-[#38BDF8] via-[#2563EB] to-[#1D4ED8]',
+    textClass: 'text-white',
+    border: 'border-sky-300/80',
   },
   {
-    question: 'Which countries and currencies does RajBusinessBox support?',
-    answer:
-      'RajBusinessBox supports 10 countries with localized currency and number formatting: India (INR ₹), United States (USD $), United Kingdom (GBP £), Canada (CAD $), Australia (AUD $), Germany (EUR €), France (EUR €), UAE (AED د.إ), Singapore (SGD $), and Japan (JPY ¥). You can also switch currencies manually inside any financial tool.',
+    slug: 'business-finance-accounting',
+    title: 'Finance & Accounting',
+    bg: 'from-[#FEF3C7] via-[#FDE68A] to-[#FCD34D]',
+    textClass: 'text-[#172554]',
+    border: 'border-amber-300/90',
   },
   {
-    question: 'Are country-specific tax rates hardcoded automatically?',
-    answer:
-      'No. Because statutory tax rates, VAT/GST rules, and exemptions vary by jurisdiction and change over time, all tax calculators use only the percentage rate you enter manually.',
+    slug: 'sales-crm-tools',
+    title: 'Sales & CRM',
+    bg: 'from-[#2DD4BF] via-[#0D9488] to-[#0F766E]',
+    textClass: 'text-white',
+    border: 'border-teal-300/80',
   },
   {
-    question: 'How does RajBusinessBox protect my business figures?',
-    answer:
-      'All calculations, PDF exports, barcode renderings, SWOT matrices, and expense logs run locally inside your web browser. Your numbers are not uploaded to external servers.',
-  },
-  {
-    question: 'Where can I find detailed business guides and tutorials?',
-    answer:
-      'RajBusinessBox.online is strictly a tools-only platform focused on interactive calculators and utilities. Detailed written business guides and tutorials are published separately on RajBusinessBox.info.',
+    slug: 'marketing-business-growth',
+    title: 'Marketing & Growth',
+    bg: 'from-[#FB7185] via-[#EC4899] to-[#DB2777]',
+    textClass: 'text-white',
+    border: 'border-pink-300/80',
   },
 ];
 
+const FEATURED_SLUGS = [
+  'profit-margin-calculator',
+  'break-even-calculator',
+  'cash-flow-calculator',
+  'business-plan-builder',
+];
+
 export const HomePage: React.FC = () => {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const { preferredCountry } = useCountryPreference();
+  const { preferredCountry, setPreferredCountry } = useCountryPreference();
 
   const structuredData = useMemo(
     () => [
@@ -92,715 +104,430 @@ export const HomePage: React.FC = () => {
           'query-input': 'required name=search_term_string',
         },
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: HOMEPAGE_FAQS.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      },
     ],
     []
   );
 
   useSEO({
-    title: 'RajBusinessBox – Free Business Tools & Calculators | 10 Countries',
-    description: `Build Better. Manage Smarter. Use ${PUBLISHED_TOOLS.length} free online business calculators, profit & startup planners, PDF invoice makers, and analytics tools across 10 countries.`,
+    title: 'RajBusinessBox – Free Online Business Tools & Calculators',
+    description: `All-in-One Business Toolkit for Startups, Entrepreneurs, Freelancers and Companies. Explore ${PUBLISHED_TOOLS.length} free calculators and generators across 15 categories and 10 countries.`,
     path: '/',
     structuredData,
   });
 
-  const featuredTools = useMemo(() => getFeaturedTools().slice(0, 6), []);
-  const popularTools = useMemo(() => getPopularTools(), []);
-  const recentlyAddedTools = useMemo(() => getRecentlyAddedTools(), []);
-
-  const financeTools = useMemo(
+  const featuredTools = useMemo(
     () =>
-      PUBLISHED_TOOLS.filter((t) =>
-        [
-          'cash-flow-calculator',
-          'business-loan-emi-calculator',
-          'business-roi-calculator',
-          'employee-salary-calculator',
-          'freelance-hourly-rate-calculator',
-          'business-valuation-estimator',
-        ].includes(t.slug)
+      FEATURED_SLUGS.map((slug) => getToolBySlug(slug)).filter(
+        (t): t is NonNullable<typeof t> => Boolean(t)
       ),
     []
   );
 
-  const profitAndCostTools = useMemo(
-    () =>
-      PUBLISHED_TOOLS.filter((t) =>
-        [
-          'profit-margin-calculator',
-          'profit-loss-calculator',
-          'break-even-calculator',
-          'business-startup-cost-calculator',
-          'revenue-calculator',
-          'business-budget-planner',
-        ].includes(t.slug)
-      ),
-    []
-  );
-
-  const salesMarketingTools = useMemo(
-    () =>
-      PUBLISHED_TOOLS.filter((t) =>
-        [
-          'product-pricing-calculator',
-          'markup-calculator',
-          'discount-calculator',
-          'sales-commission-calculator',
-          'cac-calculator',
-          'clv-calculator',
-        ].includes(t.slug)
-      ),
-    []
-  );
-
-  const operationsTools = useMemo(
-    () =>
-      PUBLISHED_TOOLS.filter((t) =>
-        [
-          'ecommerce-profit-calculator',
-          'inventory-turnover-calculator',
-          'sales-tax-estimator',
-          'swot-analysis-generator',
-          'business-name-generator',
-          'business-expense-tracker',
-        ].includes(t.slug)
-      ),
-    []
-  );
-
-  const documentTools = useMemo(
-    () =>
-      PUBLISHED_TOOLS.filter((t) =>
-        ['invoice-generator', 'quotation-generator', 'barcode-generator', 'business-qr-generator'].includes(
-          t.slug
-        )
-      ),
+  const recentlyAddedTools = useMemo(
+    () => getRecentlyAddedTools().slice(0, 6),
     []
   );
 
   return (
     <div className="overflow-x-clip">
-      {/* ================================================================= */}
-      {/* HERO SECTION (Preserves existing 3-visual executive composition)  */}
-      {/* ================================================================= */}
-      <section className="relative bg-gradient-to-b from-white via-[#F4F7FB] to-[#F4F7FB] dark:from-[#0B1220] dark:via-[#0B1220] dark:to-[#0B1220] border-b border-[#E2E8F0] dark:border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs sm:text-sm font-semibold text-[#B4830E] dark:text-[#EAB308]">
-                RajBusinessBox &middot; Build Better. Manage Smarter.
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-6 sm:space-y-8 pb-10">
+        {/* ================================================================= */}
+        {/* 2. HERO BANNER (Faithful to attached light-theme reference)       */}
+        {/* ================================================================= */}
+        <section
+          aria-label="Hero Banner"
+          className="relative overflow-hidden rounded-3xl border border-[#E9D5FF] dark:border-slate-700/80 bg-gradient-to-br from-[#FFFFFF] via-[#F5F9FF] to-[#F3E8FF] dark:from-[#141731] dark:via-[#171B38] dark:to-[#1F153B] shadow-[0_18px_46px_-22px_rgba(126,34,206,0.28)]"
+        >
+          {/* Decorative soft pastel glow blobs */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-amber-200/35 dark:bg-amber-500/10 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-purple-200/45 dark:bg-purple-500/15 blur-3xl"
+          />
+
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center px-5 py-7 sm:px-10 sm:py-10 lg:py-8">
+            {/* Left Copy */}
+            <div className="lg:col-span-6 space-y-4 z-10 text-left">
+              <p className="text-[11px] sm:text-xs font-extrabold tracking-[0.14em] uppercase text-[#172554] dark:text-[#FCD34D]">
+                PLAN <span className="text-[#9333EA] mx-1">&bull;</span> FINANCE{' '}
+                <span className="text-[#F97316] mx-1">&bull;</span> MARKET{' '}
+                <span className="text-[#2563EB] mx-1">&bull;</span> SCALE{' '}
+                <span className="text-[#9333EA] mx-1">&bull;</span> GROW
               </p>
 
-              <h1 className="text-[clamp(2.25rem,4vw,3.55rem)] font-extrabold tracking-tight leading-[1.1] text-[#14213D] dark:text-white">
-                Free Business Tools &amp; Calculators
+              <h1 className="text-[2rem] sm:text-[2.75rem] lg:text-[3.15rem] font-extrabold tracking-tight leading-[1.08] text-[#172554] dark:text-white">
+                Free Online Business Tools &amp;{' '}
+                <span className="bg-gradient-to-r from-[#F97316] via-[#EA580C] to-[#9333EA] bg-clip-text text-transparent">
+                  Calculators
+                </span>
               </h1>
 
-              <p className="text-base sm:text-lg leading-relaxed text-[#64748B] dark:text-slate-300 max-w-xl">
-                International tools-only platform for entrepreneurs, small businesses, startups, freelancers, and
-                e-commerce sellers. Calculate margins, plan startup costs, model cash flow, generate PDF invoices,
-                and make smarter financial decisions in seconds.
+              <p className="text-sm sm:text-base font-medium leading-relaxed text-[#475569] dark:text-slate-300 max-w-lg">
+                All-in-One Business Toolkit for Startups, Entrepreneurs, Freelancers and Companies.
+                Explore {PUBLISHED_TOOLS.length} free browser-side calculators across 10 countries.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <a
-                  href="#explore-by-country"
-                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-[#14213D] hover:bg-[#1D3557] dark:bg-[#D4A017] dark:hover:bg-[#EAB308] text-white dark:text-[#0B1220] text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>Explore 10 Countries</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
+              <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   to="/all-tools"
-                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-[#131E33] text-sm font-semibold text-[#14213D] dark:text-white hover:border-[#D4A017] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-6 sm:px-7 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white text-sm sm:text-base font-bold shadow-[0_10px_24px_-8px_rgba(234,88,12,0.55)] hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0"
                 >
-                  <span>Browse All {PUBLISHED_TOOLS.length} Tools</span>
+                  <span>Explore Business Tools</span>
+                  <ArrowRight className="w-4.5 h-4.5" />
                 </Link>
               </div>
-
-              {/* Clean trust strip */}
-              <div className="pt-4 border-t border-[#E2E8F0] dark:border-slate-800 grid grid-cols-3 gap-4 max-w-lg">
-                <div>
-                  <div className="font-numeric text-xl sm:text-2xl font-bold text-[#14213D] dark:text-white">
-                    {PUBLISHED_TOOLS.length}
-                  </div>
-                  <div className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">Published Tools</div>
-                </div>
-                <div>
-                  <div className="font-numeric text-xl sm:text-2xl font-bold text-[#14213D] dark:text-[#EAB308]">
-                    {COUNTRIES.length}
-                  </div>
-                  <div className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">Supported Countries</div>
-                </div>
-                <div>
-                  <div className="font-numeric text-xl sm:text-2xl font-bold text-[#059669] dark:text-emerald-400">
-                    100%
-                  </div>
-                  <div className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">Browser-Side Privacy</div>
-                </div>
-              </div>
             </div>
 
-            {/* Right 3-Visual Business Composition */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-slate-700/80 shadow-md bg-white dark:bg-[#131E33]">
-                <ResilientImage
-                  src={VISUAL_WORKSPACE}
-                  alt="Modern executive office desk with laptop showing financial analytics dashboard, printed reports, notebook, and calculator"
-                  fallbackTitle="Modern Business Workspace"
-                  eager
-                  className="w-full aspect-[16/10] object-cover"
-                />
-                <div className="hidden sm:block absolute bottom-3 left-3 p-3.5 rounded-xl bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-lg max-w-[240px]">
-                  <div className="text-[11px] font-medium text-[#64748B] dark:text-slate-400">
-                    Gross Margin &middot; Illustrative Example
-                  </div>
-                  <div className="mt-1 flex items-baseline gap-2">
-                    <span className="font-numeric text-lg font-bold text-[#14213D] dark:text-white">
-                      42.50%
-                    </span>
-                    <span className="font-numeric text-xs font-semibold text-[#059669] dark:text-emerald-400">
-                      +3.4% QoQ
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-                <div className="relative rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-slate-700/80 shadow-sm bg-white dark:bg-[#131E33]">
-                  <ResilientImage
-                    src={VISUAL_GROWTH}
-                    alt="Entrepreneurs in a bright modern glass office discussing financial charts and business growth strategy"
-                    fallbackTitle="Business Growth Strategy"
-                    eager
-                    className="w-full h-full aspect-[4/3] object-cover"
+            {/* Right 3D Businessman Illustration */}
+            <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[490px] animate-float-slow">
+                <div className="rounded-2xl overflow-hidden shadow-[0_18px_38px_-18px_rgba(23,37,84,0.3)] border border-white/80 dark:border-slate-700/70 bg-white/60 dark:bg-[#161A33]">
+                  <img
+                    src={HERO_3D_IMAGE}
+                    alt="3D businessman working on a laptop with rising business analytics dashboard, checklist, and mini rocket"
+                    loading="eager"
+                    decoding="async"
+                    className="w-full aspect-[4/3] object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#0B1220]/85 via-[#0B1220]/45 to-transparent text-white">
-                    <div className="text-xs font-semibold">Global Startup Planning</div>
-                    <div className="text-[11px] text-slate-200">Break-even, ROI &amp; budgets</div>
-                  </div>
-                </div>
-
-                <div className="relative rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-slate-700/80 shadow-sm bg-white dark:bg-[#131E33]">
-                  <ResilientImage
-                    src={VISUAL_ANALYTICS}
-                    alt="Minimalist executive desk with widescreen monitor and tablet showing SaaS revenue charts and cash flow analytics"
-                    fallbackTitle="Business Revenue Analytics"
-                    eager
-                    className="w-full h-full aspect-[4/3] object-cover"
-                  />
-                  <div className="absolute bottom-2.5 right-2.5 px-3 py-2 rounded-xl bg-white/95 dark:bg-[#0B1220]/95 backdrop-blur-md border border-[#E2E8F0] dark:border-slate-700 shadow-md">
-                    <div className="text-[10px] font-medium text-[#64748B] dark:text-slate-400">
-                      Net Cash Flow &middot; Illustrative Example
-                    </div>
-                    <div className="font-numeric text-sm font-bold text-[#059669] dark:text-emerald-400">
-                      +$18,450.00
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ================================================================= */}
-      {/* ADVANCED GLOBAL SEARCH & COMBINED FILTERS                         */}
-      {/* ================================================================= */}
-      <section aria-label="Search Business Tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-              Search &amp; Filter All {PUBLISHED_TOOLS.length} Business Tools
-            </h2>
-            <p className="text-sm text-[#64748B] dark:text-slate-300 mt-1">
-              Combine country, category, business type, tool type, and sorting filters to find the exact calculator.
-            </p>
-          </div>
-          <Link
-            to="/all-tools"
-            className="text-xs sm:text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
-          >
-            Open Full Directory &rarr;
-          </Link>
-        </div>
-        <GlobalToolSearch initialCountry={preferredCountry} />
-      </section>
-
-      {/* ================================================================= */}
-      {/* INTERNATIONAL 10-COUNTRY DISCOVERY GRID (ALWAYS VISIBLE)          */}
-      {/* ================================================================= */}
-      <CountryGrid />
-
-      {/* ================================================================= */}
-      {/* FEATURED BUSINESS TOOLS                                           */}
-      {/* ================================================================= */}
-      <section id="featured-tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">Editor&rsquo;s Picks</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-              Featured Business Tools
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl">
-              Essential financial, pricing, and planning utilities built for accuracy across international currencies.
-            </p>
-          </div>
-          <Link
-            to="/all-tools"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>View all {PUBLISHED_TOOLS.length} tools</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featuredTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* BROWSE TOOLS BY CATEGORY (3 Suites + 14 Detailed Categories)      */}
-      {/* ================================================================= */}
-      <section className="bg-white dark:bg-[#0D1628] border-y border-[#E2E8F0] dark:border-slate-800/80 py-14 sm:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-9">
-            <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">Structured Suites</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-              Browse Tools by Category
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300">
-              Three core suites organized into 14 specialized business categories for rapid discovery.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CATEGORIES.map((category) => (
-              <CategoryCard key={category.id} category={category} />
+        {/* ================================================================= */}
+        {/* 3. FOUR QUICK-ACCESS SHORTCUT CARDS                               */}
+        {/* ================================================================= */}
+        <section aria-label="Quick Access Shortcuts">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {SHORTCUT_CARDS.map((card) => (
+              <Link
+                key={card.slug}
+                to={`/all-tools?category=${card.slug}`}
+                className={`group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-2xl bg-gradient-to-r ${card.bg} border ${card.border} shadow-[0_10px_24px_-12px_rgba(23,37,84,0.28)] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 min-w-0`}
+              >
+                <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-white/90 shadow-inner border border-white/80 shrink-0">
+                  <CategoryIllustration3D
+                    slug={card.slug}
+                    alt={card.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className={`text-xs sm:text-sm lg:text-base font-extrabold leading-tight ${card.textClass} line-clamp-2`}>
+                  {card.title}
+                </span>
+              </Link>
             ))}
           </div>
+        </section>
 
-          {/* All 14 Specialized Category Quick Links */}
-          <div className="mt-8 pt-6 border-t border-[#E2E8F0] dark:border-slate-800">
-            <h3 className="text-xs font-semibold text-[#64748B] dark:text-slate-400 uppercase tracking-wider mb-3.5">
-              All 14 Specialized Categories
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {DETAILED_CATEGORIES.map((cat) => (
-                <Link
-                  key={cat}
-                  to={`/all-tools?category=${encodeURIComponent(cat)}`}
-                  className="px-3 py-1.5 rounded-lg bg-[#F4F7FB] dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700 text-xs font-semibold text-[#14213D] dark:text-slate-200 hover:border-[#D4A017] hover:text-[#1D3557] dark:hover:text-[#EAB308] transition-colors whitespace-nowrap"
-                >
-                  {cat}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+        {/* ================================================================= */}
+        {/* 4. GLOBAL SEARCH & COMBINED FILTERS                               */}
+        {/* ================================================================= */}
+        <section aria-label="Search Business Tools">
+          <GlobalToolSearch initialCountry={preferredCountry} />
+        </section>
 
-      {/* Adsterra Native Banner — Preserved placement */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <AdsterraNativeBanner />
-      </div>
+        {/* ================================================================= */}
+        {/* 5. AD RESERVED AREA (Preserved existing Adsterra placement)       */}
+        {/* ================================================================= */}
+        <section aria-label="Sponsored" className="flex flex-col items-center gap-4">
+          <AdsterraNativeBanner />
+        </section>
 
-      {/* ================================================================= */}
-      {/* PROFIT, REVENUE, STARTUP PLANNING & BUSINESS COST CALCULATORS     */}
-      {/* ================================================================= */}
-      <section id="profit-startup-tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">
-              Startup Planning &middot; Profit &amp; Loss &middot; Cost Control
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-              Profit, Revenue &amp; Startup Planning Tools
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl">
-              Model unit economics, launch funding, break-even volume, income statements, and revenue trajectories.
-            </p>
-          </div>
-          <Link
-            to="/all-tools?category=Profit%20and%20Loss"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>Explore Profit Tools</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {profitAndCostTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* BUSINESS FINANCE CALCULATORS                                      */}
-      {/* ================================================================= */}
-      <section
-        id="finance-calculators"
-        className="bg-white dark:bg-[#0D1628] border-y border-[#E2E8F0] dark:border-slate-800/80 py-14 sm:py-16"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">Business Finance</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-                Business Finance Calculators
+        {/* ================================================================= */}
+        {/* 6. POPULAR BUSINESS CATEGORIES (Auto Slow Infinite Carousel)      */}
+        {/* ================================================================= */}
+        <section aria-labelledby="popular-cats-heading" className="pt-1">
+          <div className="flex items-center justify-between gap-3 mb-3.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span
+                aria-hidden="true"
+                className="w-2 h-6 rounded-full bg-gradient-to-b from-[#F97316] to-[#9333EA] shrink-0"
+              />
+              <h2
+                id="popular-cats-heading"
+                className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#172554] dark:text-white truncate"
+              >
+                Popular Business Categories
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl">
-                Forecast cash flow, loan EMIs, investment ROI, payroll costs, freelance billing rates, and indicative valuations.
-              </p>
             </div>
             <Link
-              to="/all-tools?category=finance"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
+              to="/categories"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#EA580C] dark:text-[#FCD34D] hover:underline whitespace-nowrap shrink-0"
             >
-              <span>All Finance Tools</span>
+              <span>View All</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {financeTools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
-            ))}
-          </div>
-        </div>
-      </section>
+          <CategoryCarousel />
+        </section>
 
-      {/* ================================================================= */}
-      {/* MARKETING, SALES & PRICING TOOLS                                  */}
-      {/* ================================================================= */}
-      <section id="marketing-sales-tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">
-              Marketing &middot; Sales &middot; Pricing
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-              Marketing, Sales &amp; Pricing Tools
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl">
-              Protect unit margins with precision pricing, markup conversions, commission tiers, CAC, and CLV analysis.
-            </p>
-          </div>
-          <Link
-            to="/all-tools?category=Pricing%20and%20Markup"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>Explore Pricing Tools</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {salesMarketingTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* INVOICE & DOCUMENT UTILITIES                                      */}
-      {/* ================================================================= */}
-      <section className="bg-white dark:bg-[#0D1628] border-y border-[#E2E8F0] dark:border-slate-800/80 py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-5">
-              <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">
-                Productivity Utilities &middot; Client Billing
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-                Invoice, Document &amp; Code Tools
+        {/* ================================================================= */}
+        {/* 7. EXPLORE BUSINESS TOOLS BY COUNTRY (10 circular flag cards)     */}
+        {/* ================================================================= */}
+        <section id="explore-by-country" aria-labelledby="countries-home-heading" className="pt-1">
+          <div className="flex items-center justify-between gap-3 mb-3.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Globe className="w-5 h-5 sm:w-6 sm:h-6 text-[#9333EA] shrink-0" aria-hidden="true" />
+              <h2
+                id="countries-home-heading"
+                className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#172554] dark:text-white truncate"
+              >
+                Explore Business Tools by Country
               </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-[#64748B] dark:text-slate-300">
-                Create itemized PDF invoices, pre-sale quotations, scannable inventory barcodes, and static business QR
-                codes—generated completely inside your browser with zero uploads.
+            </div>
+            <Link
+              to="/countries"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#EA580C] dark:text-[#FCD34D] hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-5 lg:grid-cols-10 gap-2 sm:gap-2.5">
+            {COUNTRIES.map((country) => {
+              const isSelected = preferredCountry === country.code;
+              return (
+                <Link
+                  key={country.code}
+                  to={country.url}
+                  onClick={() => setPreferredCountry(country.code)}
+                  className={`group flex flex-col items-center justify-center p-2 sm:p-3 rounded-2xl border transition-all duration-150 ${
+                    isSelected
+                      ? 'bg-[#F3E8FF] dark:bg-purple-950/60 border-[#9333EA] shadow-md'
+                      : 'bg-white dark:bg-[#161A33] border-[#E9D5FF] dark:border-slate-700/80 hover:border-[#9333EA] hover:shadow-sm'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#FAF8FF] dark:bg-[#0B0E1D] border border-[#E9D5FF]/80 dark:border-slate-700 flex items-center justify-center text-xl sm:text-2xl shadow-inner group-hover:scale-105 transition-transform"
+                  >
+                    {country.flag}
+                  </span>
+                  <span className="mt-1.5 text-[10px] sm:text-xs font-bold text-[#172554] dark:text-white truncate max-w-full">
+                    {country.shortName}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ================================================================= */}
+        {/* 8. MANAGE OPERATIONS  +  9. BUSINESS ANALYTICS & REPORTS          */}
+        {/* ================================================================= */}
+        <section aria-label="Business Operations and Analytics" className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          {/* 8. Manage Your Business Operations */}
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#E0F2FE] via-[#EFF6FF] to-[#FFFFFF] dark:from-[#0E1E38] dark:to-[#161A33] border border-sky-200 dark:border-sky-800/60 shadow-[0_12px_30px_-18px_rgba(37,99,235,0.3)] p-5 sm:p-6 flex items-center gap-4 sm:gap-5">
+            <div className="w-28 h-24 sm:w-40 sm:h-32 rounded-2xl overflow-hidden bg-white/75 border border-white shrink-0 shadow-sm">
+              <img
+                src={OPS_3D_IMAGE}
+                alt="3D target with arrow and checklist clipboard representing business operations"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="min-w-0 space-y-2.5">
+              <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight leading-tight text-[#172554] dark:text-white">
+                Manage Your Business Operations
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                Plan, track, and optimize your business workflow, stock reorders, and daily expenses.
               </p>
-              <ul className="space-y-2.5 text-sm text-[#14213D] dark:text-slate-200">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4.5 h-4.5 text-[#059669] dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Direct client-side A4 PDF downloads and print formatting</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4.5 h-4.5 text-[#059669] dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Custom tax labels (GST, VAT, Sales Tax, TVA) across 10 currencies</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4.5 h-4.5 text-[#059669] dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span>High-resolution PNG and scalable vector SVG downloads</span>
-                </li>
-              </ul>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <Link
-                  to="/tools/invoice-generator"
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-[#14213D] hover:bg-[#1D3557] dark:bg-[#D4A017] dark:hover:bg-[#EAB308] text-white dark:text-[#0B1220] text-sm font-semibold transition-colors whitespace-nowrap"
-                >
-                  <FileText className="w-4 h-4" />
-                  <span>Create PDF Invoice</span>
-                </Link>
-                <Link
-                  to="/tools/quotation-generator"
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-[#E2E8F0] dark:border-slate-700 bg-[#F4F7FB] dark:bg-[#131E33] text-sm font-semibold text-[#14213D] dark:text-white hover:border-[#D4A017] transition-colors whitespace-nowrap"
-                >
-                  <span>Build Quotation</span>
-                </Link>
+              <Link
+                to="/all-tools?category=business-operations-workflow"
+                className="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] hover:from-[#1D4ED8] hover:to-[#0284C7] text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/25 transition-all whitespace-nowrap"
+              >
+                <span>Explore Tools</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* 9. Business Analytics & Reports */}
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#F3E8FF] via-[#FAF5FF] to-[#FFFFFF] dark:from-[#21133C] dark:to-[#161A33] border border-[#E9D5FF] dark:border-purple-800/60 shadow-[0_12px_30px_-18px_rgba(147,51,234,0.3)] p-5 sm:p-6 flex items-center gap-4 sm:gap-5">
+            <div className="w-28 h-24 sm:w-40 sm:h-32 rounded-2xl overflow-hidden bg-white/75 border border-white shrink-0 shadow-sm">
+              <img
+                src={ANALYTICS_3D_IMAGE}
+                alt="3D desktop monitor showing colorful rising analytics bar charts and pie chart"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="min-w-0 space-y-2.5">
+              <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight leading-tight text-[#172554] dark:text-white">
+                Business Analytics &amp; Reports
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                Track performance, ROI, revenue growth, and customer lifetime value with clarity.
+              </p>
+              <Link
+                to="/all-tools?category=business-analytics-reporting"
+                className="inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-gradient-to-r from-[#9333EA] to-[#6366F1] hover:from-[#7E22CE] hover:to-[#4F46E5] text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-500/25 transition-all whitespace-nowrap"
+              >
+                <span>Explore Tools</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================= */}
+        {/* 10. WHY CHOOSE RAJBUSINESSBOX (4 clean trust cards)               */}
+        {/* ================================================================= */}
+        <section
+          aria-labelledby="why-choose-heading"
+          className="rounded-3xl bg-white/95 dark:bg-[#161A33] border border-[#E9D5FF] dark:border-slate-700/80 shadow-[0_8px_26px_-14px_rgba(126,34,206,0.18)] px-4 py-5 sm:px-6"
+        >
+          <h2 id="why-choose-heading" className="sr-only">
+            Why Choose RajBusinessBox
+          </h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:divide-x divide-[#E9D5FF] dark:divide-slate-700/70">
+            <div className="flex items-center gap-3 lg:px-2">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-500 flex items-center justify-center shrink-0">
+                <Crown className="w-5 h-5" aria-hidden="true" />
               </div>
+              <span className="text-xs sm:text-sm font-extrabold text-[#172554] dark:text-white leading-snug">
+                Easy-to-Use Business Tools
+              </span>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {documentTools.map((tool) => (
+            <div className="flex items-center gap-3 lg:pl-5">
+              <div className="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-300 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <span className="text-xs sm:text-sm font-extrabold text-[#172554] dark:text-white leading-snug">
+                Accurate Calculators
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 lg:pl-5">
+              <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-900/40 text-orange-500 flex items-center justify-center shrink-0">
+                <Users className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <span className="text-xs sm:text-sm font-extrabold text-[#172554] dark:text-white leading-snug">
+                For Startups, SMEs &amp; Companies
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 lg:pl-5">
+              <div className="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0">
+                <Globe className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <span className="text-xs sm:text-sm font-extrabold text-[#172554] dark:text-white leading-snug">
+                Global Business Support
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================= */}
+        {/* 11. FEATURED BUSINESS TOOLS                                       */}
+        {/* ================================================================= */}
+        <section id="featured-tools" aria-labelledby="featured-heading" className="pt-1">
+          <div className="flex items-center justify-between gap-3 mb-3.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <Zap className="w-5 h-5 text-[#F97316] fill-[#F97316] shrink-0" aria-hidden="true" />
+              <h2
+                id="featured-heading"
+                className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#172554] dark:text-white truncate"
+              >
+                Featured Business Tools
+              </h2>
+            </div>
+            <Link
+              to="/all-tools"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#EA580C] dark:text-[#FCD34D] hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+            {featuredTools.map((tool, index) => {
+              const accents = [
+                'from-[#FEF3C7] to-[#FDE68A] text-[#EA580C]',
+                'from-[#E0F2FE] to-[#BAE6FD] text-[#2563EB]',
+                'from-[#F3E8FF] to-[#E9D5FF] text-[#7E22CE]',
+                'from-[#FCE7F3] to-[#FBCFE8] text-[#DB2777]',
+              ];
+              return (
                 <Link
                   key={tool.id}
                   to={tool.url}
-                  className="group p-5 rounded-2xl bg-[#F4F7FB] dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700/80 hover:border-[#D4A017] transition-colors flex flex-col justify-between"
+                  className="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-[#161A33] border border-[#E9D5FF] dark:border-slate-700/80 shadow-[0_6px_22px_-12px_rgba(126,34,206,0.18)] hover:border-[#9333EA] hover:-translate-y-0.5 transition-all"
                 >
-                  <div>
-                    <div className="w-10 h-10 rounded-xl bg-white dark:bg-[#0B1220] border border-[#E2E8F0] dark:border-slate-700 text-[#14213D] dark:text-[#EAB308] flex items-center justify-center mb-3.5">
-                      <ToolIcon name={tool.iconName} className="w-5 h-5" />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${accents[index % accents.length]} flex items-center justify-center shrink-0 shadow-sm`}
+                    >
+                      <ToolIcon name={tool.iconName} className="w-6 h-6" />
                     </div>
-                    <h3 className="text-base font-bold text-[#14213D] dark:text-white group-hover:text-[#1D3557] dark:group-hover:text-[#EAB308] transition-colors">
+                    <h3 className="text-sm sm:text-[15px] font-extrabold text-[#172554] dark:text-white group-hover:text-[#7E22CE] dark:group-hover:text-[#C084FC] leading-snug">
                       {tool.name}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
-                      {tool.shortDescription}
-                    </p>
                   </div>
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#1D3557] dark:text-[#EAB308]">
-                    <span>Launch Utility</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
+                  <span className="w-7 h-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* OPERATIONS, E-COMMERCE, TAX ESTIMATION & MANAGEMENT TOOLS         */}
-      {/* ================================================================= */}
-      <section id="operations-tools" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">
-              E-Commerce &middot; Inventory &middot; Strategy
-            </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-              Business Management &amp; Operations Tools
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl">
-              Manage order profitability, stock turnover, user-entered tax estimation, strategic SWOT planning, and expenses.
-            </p>
-          </div>
-          <Link
-            to="/all-tools?category=E-commerce%20Tools"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>Explore E-Commerce Tools</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {operationsTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
-        </div>
-      </section>
-
-      {/* Adsterra 468x60 Horizontal Banner — Preserved placement */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <AdsterraBanner468x60 />
-      </div>
-
-      {/* ================================================================= */}
-      {/* POPULAR TOOLS                                                     */}
-      {/* ================================================================= */}
-      <section
-        id="popular-tools"
-        className="bg-white dark:bg-[#0D1628] border-y border-[#E2E8F0] dark:border-slate-800/80 py-14 sm:py-16"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">Most Used</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-                Popular Business Tools
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl">
-                Frequently used calculators and operational tools trusted across retail, freelance, agency, and e-commerce teams.
-              </p>
-            </div>
-            <Link
-              to="/all-tools"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>Browse all {PUBLISHED_TOOLS.length}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {popularTools.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================= */}
-      {/* RECENTLY ADDED TOOLS (Rendered ONLY when available)               */}
-      {/* ================================================================= */}
-      {recentlyAddedTools.length > 0 && (
-        <section id="recently-added" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold text-[#059669] dark:text-emerald-400">
-                New Additions &middot; {recentlyAddedTools.length} Tools
-              </p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-                Recently Added Business Tools
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-2xl">
-                Fresh calculators and planning utilities newly added to expand our international catalog.
-              </p>
-            </div>
-            <Link
-              to="/all-tools"
-              className="text-sm font-semibold text-[#1D3557] dark:text-[#EAB308] hover:underline whitespace-nowrap shrink-0"
-            >
-              See complete catalog &rarr;
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {recentlyAddedTools.slice(0, 6).map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <AdsterraSmartlinkCard />
+              );
+            })}
           </div>
         </section>
-      )}
 
-      {/* ================================================================= */}
-      {/* WHY CHOOSE RAJBUSINESSBOX                                         */}
-      {/* ================================================================= */}
-      <section className="bg-white dark:bg-[#0D1628] border-y border-[#E2E8F0] dark:border-slate-800/80 py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">Tools-Only Platform</p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-              Why Choose RajBusinessBox?
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-slate-300">
-              Engineered purely for practical business execution—no blogs, no paywalls, and no fabricated tax defaults.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl bg-[#F4F7FB] dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700/80">
-              <Calculator className="w-6 h-6 text-[#14213D] dark:text-[#EAB308] mb-4" aria-hidden="true" />
-              <h3 className="text-base font-bold text-[#14213D] dark:text-white">Transparent Formulas</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
-                Every calculator displays its formula, assumptions, and worked example so you can verify every figure.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F4F7FB] dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700/80">
-              <Lock className="w-6 h-6 text-[#059669] dark:text-emerald-400 mb-4" aria-hidden="true" />
-              <h3 className="text-base font-bold text-[#14213D] dark:text-white">Private by Design</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
-                Calculations, PDF invoices, SWOT matrices, and expense logs stay inside your browser with zero logins.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F4F7FB] dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700/80">
-              <Globe className="w-6 h-6 text-[#1D3557] dark:text-[#EAB308] mb-4" aria-hidden="true" />
-              <h3 className="text-base font-bold text-[#14213D] dark:text-white">10 Countries Ready</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
-                Localized currency symbols, rounding decimals, and date formats across INR, USD, GBP, CAD, AUD, EUR, AED, SGD, and JPY.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F4F7FB] dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700/80">
-              <Sparkles className="w-6 h-6 text-[#D4A017] dark:text-[#EAB308] mb-4" aria-hidden="true" />
-              <h3 className="text-base font-bold text-[#14213D] dark:text-white">Export-Ready Outputs</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
-                Copy structured summaries, download print-ready A4 PDFs, export CSV/TXT reports, and save SVG/PNG codes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Adsterra 300x250 Content Banner — Preserved placement */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
-        <AdsterraBanner300x250 />
-      </div>
-
-      {/* ================================================================= */}
-      {/* FREQUENTLY ASKED QUESTIONS                                        */}
-      {/* ================================================================= */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="text-center mb-9">
-          <p className="text-xs font-semibold text-[#B4830E] dark:text-[#EAB308]">Answers &amp; Clarity</p>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14213D] dark:text-white">
-            Frequently Asked Questions
-          </h2>
+        {/* Preserved Adsterra 468x60 Horizontal Banner */}
+        <div className="flex justify-center pt-2">
+          <AdsterraBanner468x60 />
         </div>
 
-        <div className="rounded-2xl bg-white dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700/80 divide-y divide-[#E2E8F0] dark:divide-slate-700/70">
-          {HOMEPAGE_FAQS.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={idx}>
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left hover:bg-[#F4F7FB]/60 dark:hover:bg-[#0B1220]/40 transition-colors cursor-pointer"
+        {/* ================================================================= */}
+        {/* 12. RECENTLY ADDED TOOLS (Real published new tools only)          */}
+        {/* ================================================================= */}
+        {recentlyAddedTools.length > 0 && (
+          <section id="recently-added" aria-labelledby="recent-heading" className="pt-2">
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Calculator className="w-5 h-5 text-[#9333EA] shrink-0" aria-hidden="true" />
+                <h2
+                  id="recent-heading"
+                  className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#172554] dark:text-white truncate"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-[#14213D] dark:text-white">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={`w-4.5 h-4.5 text-[#64748B] shrink-0 transition-transform duration-150 ${
-                      isOpen ? 'rotate-180 text-[#D4A017]' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 text-sm leading-relaxed text-[#64748B] dark:text-slate-300">
-                    {faq.answer}
-                  </div>
-                )}
+                  Recently Added Tools
+                </h2>
               </div>
-            );
-          })}
+              <Link
+                to="/all-tools"
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#EA580C] dark:text-[#FCD34D] hover:underline whitespace-nowrap shrink-0"
+              >
+                <span>Browse All {PUBLISHED_TOOLS.length}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {recentlyAddedTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Preserved Adsterra 300x250 & Smartlink placements */}
+        <div className="space-y-6 pt-2">
+          <div className="flex justify-center">
+            <AdsterraBanner300x250 />
+          </div>
+          <AdsterraSmartlinkCard />
         </div>
-      </section>
+      </div>
     </div>
   );
 };

@@ -31,6 +31,14 @@ import { InventoryTurnoverCalculator } from '../tools/InventoryTurnoverCalculato
 import { EcommerceProfitCalculator } from '../tools/EcommerceProfitCalculator';
 import { BusinessValuationEstimator } from '../tools/BusinessValuationEstimator';
 import { SwotAnalysisGenerator } from '../tools/SwotAnalysisGenerator';
+import { BusinessPlanBuilder } from '../tools/BusinessPlanBuilder';
+import { RevenueGrowthCalculator } from '../tools/RevenueGrowthCalculator';
+import { SalesGrowthCalculator } from '../tools/SalesGrowthCalculator';
+import { MarketingRoiCalculator } from '../tools/MarketingRoiCalculator';
+import { AdvertisingBudgetCalculator } from '../tools/AdvertisingBudgetCalculator';
+import { StockReorderCalculator } from '../tools/StockReorderCalculator';
+import { ProjectCostCalculator } from '../tools/ProjectCostCalculator';
+import { EmployeeCostCalculator } from '../tools/EmployeeCostCalculator';
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'profit-margin-calculator': ProfitMarginCalculator,
@@ -61,6 +69,14 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'ecommerce-profit-calculator': EcommerceProfitCalculator,
   'business-valuation-estimator': BusinessValuationEstimator,
   'swot-analysis-generator': SwotAnalysisGenerator,
+  'business-plan-builder': BusinessPlanBuilder,
+  'revenue-growth-calculator': RevenueGrowthCalculator,
+  'sales-growth-calculator': SalesGrowthCalculator,
+  'marketing-roi-calculator': MarketingRoiCalculator,
+  'advertising-budget-calculator': AdvertisingBudgetCalculator,
+  'stock-reorder-calculator': StockReorderCalculator,
+  'project-cost-calculator': ProjectCostCalculator,
+  'employee-cost-calculator': EmployeeCostCalculator,
 };
 
 interface ToolDetailPageProps {

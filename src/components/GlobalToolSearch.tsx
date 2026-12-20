@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { CATEGORIES_15, getCategory15BySlug } from '../data/categories15';
 import { COUNTRIES, CountryCode, getCountryByCode } from '../data/countries';
 import { PUBLISHED_TOOLS } from '../data/tools';
 import {
@@ -129,12 +130,14 @@ export const GlobalToolSearch: React.FC<GlobalToolSearchProps> = ({
   ];
 
   const selectClass =
-    'w-full h-10 px-3 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1220] border border-[#E2E8F0] dark:border-slate-700 text-xs sm:text-sm font-medium text-[#14213D] dark:text-white focus:outline-none focus:border-[#1D3557] dark:focus:border-[#D4A017]';
+    'w-full h-10 px-3 rounded-xl bg-[#FAF8FF] dark:bg-[#0B0E1D] border border-[#E9D5FF] dark:border-slate-700 text-xs sm:text-sm font-medium text-[#172554] dark:text-white focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-[#9333EA]/15';
+
+  const activeCategoryLabel = getCategory15BySlug(category)?.name || category;
 
   return (
     <div
       ref={containerRef}
-      className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#131E33] border border-[#E2E8F0] dark:border-slate-700/80 shadow-sm"
+      className="p-3 sm:p-4 rounded-2xl glass-surface border border-[#E9D5FF] dark:border-slate-700/80 shadow-[0_8px_28px_-14px_rgba(126,34,206,0.22)]"
     >
       {/* Search Input Row */}
       <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
@@ -151,9 +154,9 @@ export const GlobalToolSearch: React.FC<GlobalToolSearchProps> = ({
               setQuery(e.target.value);
               setShowSuggestions(true);
             }}
-            aria-label="Search business calculators, profit tools, startup planners"
-            placeholder="Search business calculators, profit tools, startup planners..."
-            className="w-full h-12 sm:h-13 pl-12 pr-10 rounded-xl bg-[#F4F7FB] dark:bg-[#0B1220] border border-[#E2E8F0] dark:border-slate-700 text-sm sm:text-base text-[#14213D] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#1D3557] dark:focus:border-[#D4A017] focus:ring-2 focus:ring-[#14213D]/15"
+            aria-label="Search business tools, calculators or categories"
+            placeholder="Search business tools, calculators or categories..."
+            className="w-full h-12 sm:h-13 pl-12 pr-10 rounded-full bg-white dark:bg-[#0B0E1D] border border-[#E9D5FF] dark:border-slate-700 text-sm sm:text-base text-[#172554] dark:text-white placeholder:text-[#64748B] shadow-inner focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-[#9333EA]/20"
           />
           {query && (
             <button
@@ -210,14 +213,16 @@ export const GlobalToolSearch: React.FC<GlobalToolSearchProps> = ({
           type="button"
           onClick={() => setShowFilters((v) => !v)}
           aria-expanded={showFilters}
-          className={`inline-flex items-center justify-center gap-2 h-12 sm:h-13 px-4 rounded-xl border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+          aria-label="Toggle advanced filters"
+          className={`inline-flex items-center justify-center gap-2 h-12 sm:h-13 px-5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-md shadow-purple-500/25 ${
             showFilters || activeCount > 0
-              ? 'bg-[#14213D] text-white border-[#14213D] dark:bg-[#D4A017] dark:text-[#0B1220] dark:border-[#D4A017]'
-              : 'bg-[#F4F7FB] dark:bg-[#0B1220] text-[#14213D] dark:text-white border-[#E2E8F0] dark:border-slate-700 hover:border-[#1D3557]'
+              ? 'bg-gradient-to-r from-[#7E22CE] to-[#9333EA] text-white'
+              : 'bg-gradient-to-r from-[#9333EA] to-[#6366F1] hover:from-[#7E22CE] hover:to-[#4F46E5] text-white'
           }`}
         >
-          <SlidersHorizontal className="w-4 h-4" />
-          <span>Filters{activeCount > 0 ? ` (${activeCount})` : ''}</span>
+          <SlidersHorizontal className="w-4.5 h-4.5" />
+          <span className="hidden sm:inline">Filters{activeCount > 0 ? ` (${activeCount})` : ''}</span>
+          {activeCount > 0 && <span className="sm:hidden">{activeCount}</span>}
         </button>
       </div>
 
@@ -276,6 +281,13 @@ export const GlobalToolSearch: React.FC<GlobalToolSearchProps> = ({
               className={selectClass}
             >
               <option value="all">All Categories</option>
+              <optgroup label="15 Popular Business Categories">
+                {CATEGORIES_15.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </optgroup>
               <optgroup label="Core Tool Suites">
                 <option value="calculators">Business Calculators</option>
                 <option value="finance">Business Finance Tools</option>
@@ -360,8 +372,8 @@ export const GlobalToolSearch: React.FC<GlobalToolSearchProps> = ({
               </span>
             )}
             {category !== 'all' && (
-              <span className="px-2 py-0.5 rounded bg-[#1D3557]/10 dark:bg-slate-700 text-[#1D3557] dark:text-slate-200 font-medium">
-                {category}
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F3E8FF] dark:bg-purple-900/40 text-[#7E22CE] dark:text-purple-200 font-semibold">
+                {activeCategoryLabel}
               </span>
             )}
             {businessType !== 'all' && (

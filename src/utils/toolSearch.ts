@@ -1,3 +1,4 @@
+import { CATEGORIES_15, toolMatchesCategory15 } from '../data/categories15';
 import { CountryCode, getCountryByCode } from '../data/countries';
 import {
   BusinessType,
@@ -112,7 +113,8 @@ export function filterAndSortTools(
       const matchesSecondary = (tool.secondaryCategories || []).some(
         (c) => normalize(c) === catNorm
       );
-      if (!matchesLegacy && !matchesPrimary && !matchesSecondary) return false;
+      const matches15 = toolMatchesCategory15(tool.slug, category);
+      if (!matchesLegacy && !matchesPrimary && !matchesSecondary && !matches15) return false;
     }
 
     if (businessType !== 'all' && !tool.businessTypes.includes(businessType)) {
@@ -182,6 +184,15 @@ export function getAutocompleteSuggestions(
         value: tool.detailedCategory,
         url: tool.url,
       });
+    }
+  }
+
+  if (results.length < limit) {
+    for (const cat15 of CATEGORIES_15) {
+      if (results.length >= limit) break;
+      if (normalize(cat15.name).includes(q) || normalize(cat15.shortName).includes(q)) {
+        results.push({ label: cat15.name, kind: 'category', value: cat15.slug });
+      }
     }
   }
 
