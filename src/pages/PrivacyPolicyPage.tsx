@@ -87,10 +87,12 @@ export const PrivacyPolicyPage: React.FC = () => {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-lg font-bold text-[#172033] dark:text-white">5. Contact Form Notice</h2>
+          <h2 className="text-lg font-bold text-[#172033] dark:text-white">5. Contact Form &amp; Email Notice</h2>
           <p>
-            The Contact page currently operates as a client-side validation demo and does not submit personal data to any
-            server.
+            The Contact page validates your message locally in the browser and prepares a pre-filled email draft
+            addressed to <span className="font-semibold text-[#172033] dark:text-white">rajdailytools@gmail.com</span>{' '}
+            that you can open in your own email application or copy manually. This website does not transmit form
+            entries through a backend server.
           </p>
         </section>
       </div>

@@ -9,18 +9,22 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { ScrollToTop } from './components/ScrollToTop';
 import { COUNTRIES } from './data/countries';
+import { BUSINESS_GUIDES } from './data/guides';
 import { PUBLISHED_TOOLS } from './data/tools';
 import { CountryPreferenceProvider } from './hooks/useCountryPreference';
 import { FavoritesProvider } from './hooks/useFavorites';
 import { useTheme } from './hooks/useTheme';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { AboutPage } from './pages/AboutPage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { ContactPage } from './pages/ContactPage';
-import { CountriesPage } from './pages/CountriesPage';
 import { CountryPage } from './pages/CountryPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
+import { NetworkPage } from './pages/NetworkPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { SavedPage } from './pages/SavedPage';
@@ -58,17 +62,45 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/all-tools" element={<AllToolsPage />} />
+                <Route path="/all-tools/" element={<AllToolsPage />} />
                 <Route path="/categories" element={<CategoriesPage />} />
+                <Route path="/categories/" element={<CategoriesPage />} />
                 <Route path="/categories/:slug" element={<CategorySlugRedirect />} />
-                <Route path="/countries" element={<CountriesPage />} />
+                <Route path="/guides" element={<GuidesPage />} />
+                <Route path="/guides/" element={<GuidesPage />} />
+                {BUSINESS_GUIDES.map((guide) => (
+                  <React.Fragment key={guide.slug}>
+                    <Route
+                      path={`/guides/${guide.slug}`}
+                      element={<GuideDetailPage slug={guide.slug} />}
+                    />
+                    <Route
+                      path={`/guides/${guide.slug}/`}
+                      element={<GuideDetailPage slug={guide.slug} />}
+                    />
+                  </React.Fragment>
+                ))}
+                {/* Standalone Countries directory removed from navigation; redirect cleanly */}
+                <Route path="/countries" element={<Navigate to="/all-tools" replace />} />
+                <Route path="/countries/" element={<Navigate to="/all-tools" replace />} />
                 <Route path="/saved" element={<SavedPage />} />
+                <Route path="/saved/" element={<SavedPage />} />
                 <Route path="/about" element={<AboutPage />} />
+                <Route path="/about/" element={<AboutPage />} />
+                <Route path="/about-founder" element={<AboutFounderPage />} />
+                <Route path="/about-founder/" element={<AboutFounderPage />} />
+                <Route path="/network" element={<NetworkPage />} />
+                <Route path="/network/" element={<NetworkPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/contact/" element={<ContactPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="/privacy-policy/" element={<PrivacyPolicyPage />} />
                 <Route path="/terms-and-conditions" element={<TermsPage />} />
+                <Route path="/terms-and-conditions/" element={<TermsPage />} />
                 <Route path="/disclaimer" element={<DisclaimerPage />} />
+                <Route path="/disclaimer/" element={<DisclaimerPage />} />
 
-                {/* Explicit routes for all 10 international countries (with & without trailing slash) */}
+                {/* Preserve legacy country URLs for existing deep links (unlisted in nav/footer/sitemap) */}
                 {COUNTRIES.map((country) => (
                   <React.Fragment key={country.code}>
                     <Route

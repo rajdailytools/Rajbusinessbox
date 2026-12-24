@@ -1,39 +1,79 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronRight, Copy, Info, RotateCcw } from 'lucide-react';
+import {
+  Check,
+  ChevronRight,
+  Copy,
+  ExternalLink,
+  Info,
+  Mail,
+  RotateCcw,
+  Send,
+} from 'lucide-react';
 import { ValidationBanner } from '../components/CalculatorPrimitives';
-import { useSEO } from '../hooks/useSEO';
+import { RAJTOOLBOX_PARENT_URL } from '../data/networkSites';
+import { SITE_DOMAIN, useSEO } from '../hooks/useSEO';
 import { copyToClipboard } from '../utils/formatters';
+
+const CONTACT_EMAIL = 'rajdailytools@gmail.com';
 
 export const ContactPage: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState('Tool Feedback');
+  const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [validatedDraft, setValidatedDraft] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ text: string; mailtoHref: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
+  const structuredData = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: 'Contact RajBusinessBox',
+        url: `${SITE_DOMAIN}/contact/`,
+        description:
+          'Contact RajBusinessBox and Founder Raj Singh Sengar via rajdailytools@gmail.com for feedback, suggestions, or inquiries.',
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_DOMAIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE_DOMAIN}/contact/` },
+        ],
+      },
+    ],
+    []
+  );
+
   useSEO({
-    title: 'Contact RajBusinessBox – Feedback & Inquiries',
+    title: 'Contact RajBusinessBox – Feedback & Inquiries | RajToolBox Network',
     description:
-      'Get in touch with RajBusinessBox (RajToolBox Network) for tool suggestions, bug reports, or general platform inquiries.',
-    path: '/contact',
+      'Get in touch with RajBusinessBox and Founder Raj Singh Sengar at rajdailytools@gmail.com for tool feedback, suggestions, or platform inquiries.',
+    path: '/contact/',
+    structuredData,
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
+    const trimmedSubject = subject.trim();
     const trimmedMessage = message.trim();
 
     if (trimmedName.length < 2) {
-      setError('Please enter your name (at least 2 characters).');
+      setError('Please enter your full name (at least 2 characters).');
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(trimmedEmail)) {
       setError('Please enter a valid email address.');
+      return;
+    }
+    if (trimmedSubject.length < 3) {
+      setError('Please enter a subject (at least 3 characters).');
       return;
     }
     if (trimmedMessage.length < 10) {
@@ -42,17 +82,19 @@ export const ContactPage: React.FC = () => {
     }
 
     setError(null);
-    const draft = `To: RajBusinessBox (rajbusinessbox.online)
-From: ${trimmedName} <${trimmedEmail}>
-Topic: ${topic}
 
-${trimmedMessage}`;
-    setValidatedDraft(draft);
+    const bodyText = `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`;
+    const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      `[RajBusinessBox] ${trimmedSubject}`
+    )}&body=${encodeURIComponent(bodyText)}`;
+
+    const text = `To: ${CONTACT_EMAIL}\nFrom: ${trimmedName} <${trimmedEmail}>\nSubject: ${trimmedSubject}\n\n${trimmedMessage}`;
+    setDraft({ text, mailtoHref });
   };
 
   const handleCopyDraft = async () => {
-    if (!validatedDraft) return;
-    const ok = await copyToClipboard(validatedDraft);
+    if (!draft) return;
+    const ok = await copyToClipboard(draft.text);
     if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
@@ -62,48 +104,60 @@ ${trimmedMessage}`;
   const handleReset = () => {
     setName('');
     setEmail('');
-    setTopic('Tool Feedback');
+    setSubject('');
     setMessage('');
     setError(null);
-    setValidatedDraft(null);
+    setDraft(null);
   };
 
   const inputClass =
-    'w-full h-11 px-3.5 rounded-xl bg-[#F5F8FF] dark:bg-[#101827] border border-[#E3EAF4] dark:border-slate-700 text-sm text-[#172033] dark:text-white focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20';
+    'w-full h-11 px-3.5 rounded-xl bg-[#FAF8FF] dark:bg-[#0D0F1E] border border-[#E9D5FF] dark:border-slate-700 text-sm text-[#172554] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-[#9333EA]/20';
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 lg:px-8 py-8 sm:py-12">
       <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex items-center gap-1.5 text-xs sm:text-sm text-[#68758A] dark:text-slate-400">
+        <ol className="flex items-center gap-1.5 text-xs sm:text-sm text-[#64748B] dark:text-slate-400">
           <li>
-            <Link to="/" className="hover:text-[#1D4ED8] dark:hover:text-[#60A5FA]">
+            <Link to="/" className="hover:text-[#7E22CE] dark:hover:text-[#C084FC]">
               Home
             </Link>
           </li>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <li aria-current="page" className="font-semibold text-[#172033] dark:text-white">
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <li aria-current="page" className="font-semibold text-[#172554] dark:text-white">
             Contact
           </li>
         </ol>
       </nav>
 
       <header className="mb-8">
-        <p className="text-xs font-semibold text-[#1D4ED8] dark:text-[#FCD34D]">Get in Touch</p>
-        <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172033] dark:text-white">
+        <p className="text-xs font-extrabold uppercase tracking-wider text-[#9333EA] dark:text-[#C084FC]">
+          Get in Touch
+        </p>
+        <h1 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#172554] dark:text-white">
           Contact RajBusinessBox
         </h1>
-        <p className="mt-2.5 text-base text-[#68758A] dark:text-slate-300 max-w-2xl">
-          Have a suggestion for improving one of our business tools, or spotted a formula edge case? Use the validated form below to prepare your inquiry.
+        <p className="mt-2.5 text-sm sm:text-base text-[#475569] dark:text-slate-300 max-w-2xl">
+          Have feedback on a business calculator, a guide correction, or a platform inquiry? Reach Founder Raj Singh
+          Sengar directly via{' '}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="font-bold text-[#7E22CE] dark:text-[#C084FC] hover:underline"
+          >
+            {CONTACT_EMAIL}
+          </a>{' '}
+          or prepare your email below.
         </p>
       </header>
 
-      {/* Honest Demo Mode Notice */}
-      <div className="mb-6 p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
-        <Info className="w-4.5 h-4.5 shrink-0 mt-0.5 text-[#F59E0B]" aria-hidden="true" />
+      {/* Honest Delivery Notice — never fakes server transmission */}
+      <div className="mb-6 p-4 rounded-2xl bg-amber-50/85 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3 text-xs sm:text-sm text-amber-950 dark:text-amber-200">
+        <Info className="w-4.5 h-4.5 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
         <p className="leading-relaxed">
-          <strong className="font-semibold">Client-Side Demo Form:</strong> This static web application does not
-          currently connect to an email delivery backend. Submitting the form validates your fields locally and
-          prepares a copyable message draft—no message is transmitted over a server.
+          <strong className="font-bold">Direct Email Sending:</strong> This static website does not currently run a
+          server-side email relay. Submitting the form validates your fields and generates a pre-filled{' '}
+          <span className="font-semibold">Open in Email App</span> link (plus a copyable draft) addressed to{' '}
+          <span className="font-numeric font-semibold">{CONTACT_EMAIL}</span>—no message is marked &ldquo;sent&rdquo;
+          automatically.
         </p>
       </div>
 
@@ -111,26 +165,27 @@ ${trimmedMessage}`;
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#1B2940] border border-[#E3EAF4] dark:border-slate-700/80 space-y-4"
+          className="lg:col-span-7 p-6 sm:p-7 rounded-3xl bg-white/95 dark:bg-[#161A33] border border-[#E9D5FF] dark:border-slate-700/80 shadow-sm space-y-4"
         >
-          <h2 className="text-base font-bold text-[#172033] dark:text-white">Prepare Inquiry (Demo Mode)</h2>
+          <h2 className="text-lg font-extrabold text-[#172554] dark:text-white">Prepare Your Message</h2>
 
           <div>
-            <label htmlFor="c-name" className="block text-xs font-semibold text-[#172033] dark:text-slate-200 mb-1.5">
-              Your Name
+            <label htmlFor="c-name" className="block text-xs font-bold text-[#172554] dark:text-slate-200 mb-1.5">
+              Full Name
             </label>
             <input
               id="c-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Full name"
+              placeholder="Your full name"
+              autoComplete="name"
               className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="c-email" className="block text-xs font-semibold text-[#172033] dark:text-slate-200 mb-1.5">
+            <label htmlFor="c-email" className="block text-xs font-bold text-[#172554] dark:text-slate-200 mb-1.5">
               Email Address
             </label>
             <input
@@ -138,30 +193,28 @@ ${trimmedMessage}`;
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
+              placeholder="you@example.com"
+              autoComplete="email"
               className={inputClass}
             />
           </div>
 
           <div>
-            <label htmlFor="c-topic" className="block text-xs font-semibold text-[#172033] dark:text-slate-200 mb-1.5">
-              Subject / Category
+            <label htmlFor="c-subject" className="block text-xs font-bold text-[#172554] dark:text-slate-200 mb-1.5">
+              Subject
             </label>
-            <select
-              id="c-topic"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
+            <input
+              id="c-subject"
+              type="text"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              placeholder="e.g. Tool feedback, formula question, or general inquiry"
               className={inputClass}
-            >
-              <option value="Tool Feedback">Tool Feedback</option>
-              <option value="Report a Formula or Bug">Report a Formula or Bug</option>
-              <option value="Business Partnership">Business Partnership</option>
-              <option value="General Inquiry">General Inquiry</option>
-            </select>
+            />
           </div>
 
           <div>
-            <label htmlFor="c-msg" className="block text-xs font-semibold text-[#172033] dark:text-slate-200 mb-1.5">
+            <label htmlFor="c-msg" className="block text-xs font-bold text-[#172554] dark:text-slate-200 mb-1.5">
               Message
             </label>
             <textarea
@@ -169,8 +222,8 @@ ${trimmedMessage}`;
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Share your feedback, question, or details..."
-              className="w-full p-3.5 rounded-xl bg-[#F5F8FF] dark:bg-[#101827] border border-[#E3EAF4] dark:border-slate-700 text-sm text-[#172033] dark:text-white focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
+              placeholder="Write your question, suggestion, or feedback..."
+              className="w-full p-3.5 rounded-xl bg-[#FAF8FF] dark:bg-[#0D0F1E] border border-[#E9D5FF] dark:border-slate-700 text-sm text-[#172554] dark:text-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#9333EA] focus:ring-2 focus:ring-[#9333EA]/20"
             />
           </div>
 
@@ -179,60 +232,113 @@ ${trimmedMessage}`;
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="submit"
-              className="h-11 px-6 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-gradient-to-r from-[#9333EA] to-[#7E22CE] hover:opacity-95 text-white text-sm font-bold shadow-md shadow-purple-500/25 transition-opacity cursor-pointer"
             >
-              Validate &amp; Prepare Draft
+              <Send className="w-4 h-4" aria-hidden="true" />
+              <span>Submit &amp; Prepare Email</span>
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 h-11 px-4 rounded-xl border border-[#E3EAF4] dark:border-slate-700 text-sm font-semibold text-[#172033] dark:text-slate-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-[#E9D5FF] dark:border-slate-700 text-sm font-semibold text-[#172554] dark:text-slate-200 hover:bg-[#FAF8FF] dark:hover:bg-[#0D0F1E] cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Reset</span>
             </button>
           </div>
 
-          {validatedDraft && (
-            <div className="mt-4 p-4 rounded-xl bg-[#F5F8FF] dark:bg-[#101827] border border-[#E3EAF4] dark:border-slate-700 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#1D4ED8] dark:text-[#FCD34D]">
-                  Form Validated (Demo Only — Not Sent)
+          {draft && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-4 p-4 sm:p-5 rounded-2xl bg-[#FAF8FF] dark:bg-[#0D0F1E] border border-[#9333EA]/40 space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-extrabold text-[#7E22CE] dark:text-[#C084FC]">
+                  Draft Validated — Not Yet Sent
                 </span>
-                <button
-                  type="button"
-                  onClick={handleCopyDraft}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#1B2940] border border-[#E3EAF4] dark:border-slate-700 text-xs font-semibold text-[#172033] dark:text-white cursor-pointer"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied Draft' : 'Copy Draft'}</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={draft.mailtoHref}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#F97316] to-[#EA580C] text-white text-xs font-bold shadow-xs"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Open in Email App</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyDraft}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161A33] border border-[#E9D5FF] dark:border-slate-700 text-xs font-semibold text-[#172554] dark:text-white cursor-pointer"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    <span>{copied ? 'Copied' : 'Copy Draft'}</span>
+                  </button>
+                </div>
               </div>
-              <pre className="text-xs font-numeric text-[#172033] dark:text-slate-300 whitespace-pre-wrap break-words">
-                {validatedDraft}
+              <pre className="text-xs font-numeric text-[#172554] dark:text-slate-300 whitespace-pre-wrap break-words leading-relaxed">
+                {draft.text}
               </pre>
             </div>
           )}
         </form>
 
-        <aside className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#1B2940] border border-[#E3EAF4] dark:border-slate-700/80 space-y-5">
-          <h2 className="text-base font-bold text-[#172033] dark:text-white">Platform Information</h2>
-          <div className="space-y-3 text-sm text-[#68758A] dark:text-slate-300">
+        <aside className="lg:col-span-5 p-6 sm:p-7 rounded-3xl bg-white/95 dark:bg-[#161A33] border border-[#E9D5FF] dark:border-slate-700/80 shadow-sm space-y-5">
+          <h2 className="text-lg font-extrabold text-[#172554] dark:text-white">Contact Information</h2>
+
+          <div className="space-y-4 text-sm text-[#475569] dark:text-slate-300">
             <div>
-              <div className="text-xs font-semibold text-[#172033] dark:text-slate-200">Website</div>
-              <div className="font-numeric mt-0.5">https://rajbusinessbox.online</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-[#64748B] dark:text-slate-400">
+                Founder
+              </div>
+              <div className="mt-1 font-bold text-[#172554] dark:text-white">
+                <Link to="/about-founder/" className="hover:text-[#7E22CE] dark:hover:text-[#C084FC] hover:underline">
+                  Raj Singh Sengar
+                </Link>
+              </div>
+              <div className="text-xs text-[#64748B] dark:text-slate-400">B.Sc. Physics &middot; Founder of RajToolBox Network</div>
             </div>
+
             <div>
-              <div className="text-xs font-semibold text-[#172033] dark:text-slate-200">Founder</div>
-              <div className="mt-0.5">Raj Singh Sengar</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-[#64748B] dark:text-slate-400">
+                Email Address
+              </div>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="mt-1 inline-flex items-center gap-2 font-bold text-[#7E22CE] dark:text-[#C084FC] hover:underline break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{CONTACT_EMAIL}</span>
+              </a>
             </div>
+
             <div>
-              <div className="text-xs font-semibold text-[#172033] dark:text-slate-200">Parent Brand</div>
-              <div className="mt-0.5">RajToolBox Network</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-[#64748B] dark:text-slate-400">
+                Website
+              </div>
+              <div className="mt-1 font-numeric text-xs sm:text-sm text-[#172554] dark:text-white">
+                https://www.rajbusinessbox.online/
+              </div>
+            </div>
+
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wide text-[#64748B] dark:text-slate-400">
+                Parent Network
+              </div>
+              <a
+                href={RAJTOOLBOX_PARENT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#7E22CE] dark:text-[#C084FC] hover:underline"
+              >
+                <span>RajToolBox Network (rajtoolbox.com)</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <div className="pt-4 border-t border-[#E3EAF4] dark:border-slate-700 text-xs text-[#68758A] dark:text-slate-400 leading-relaxed">
-            For production email submission, connect this contact form to a verified form endpoint or transactional mail API.
+
+          <div className="pt-4 border-t border-[#F3E8FF] dark:border-slate-800 text-xs text-[#64748B] dark:text-slate-400 leading-relaxed">
+            For direct communication, click the email link above to open your default email client addressed to{' '}
+            <span className="font-numeric font-semibold text-[#172554] dark:text-slate-200">{CONTACT_EMAIL}</span>.
           </div>
         </aside>
       </div>

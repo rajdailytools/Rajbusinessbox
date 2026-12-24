@@ -19,17 +19,18 @@ import {
 import { CategoryCarousel } from '../components/CategoryCarousel';
 import { CategoryIllustration3D } from '../components/CategoryIllustration3D';
 import { GlobalToolSearch } from '../components/GlobalToolSearch';
+import { NetworkGrid } from '../components/NetworkGrid';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { Category15Slug } from '../data/categories15';
-import { COUNTRIES } from '../data/countries';
+import { BUSINESS_GUIDES } from '../data/guides';
 import {
   PUBLISHED_TOOLS,
   getRecentlyAddedTools,
   getToolBySlug,
 } from '../data/tools';
 import { useCountryPreference } from '../hooks/useCountryPreference';
-import { useSEO } from '../hooks/useSEO';
+import { SITE_DOMAIN, useSEO } from '../hooks/useSEO';
 
 // Generated 3D flagship illustrations (preserved)
 const HERO_3D_IMAGE = '/src/assets/images/hero_businessman_3d_1797757484598.jpg';
@@ -91,7 +92,7 @@ const FEATURED_SLUGS = [
 ];
 
 export const HomePage: React.FC = () => {
-  const { preferredCountry, setPreferredCountry } = useCountryPreference();
+  const { preferredCountry } = useCountryPreference();
 
   const structuredData = useMemo(
     () => [
@@ -99,11 +100,12 @@ export const HomePage: React.FC = () => {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'RajBusinessBox',
-        url: 'https://rajbusinessbox.online/',
-        description: `Build Better. Manage Smarter. ${PUBLISHED_TOOLS.length} free online business calculators, startup planning utilities, financial tools, and productivity generators across 10 countries.`,
+        url: `${SITE_DOMAIN}/`,
+        description: `Build Better. Manage Smarter. ${PUBLISHED_TOOLS.length} free online business calculators, startup planning utilities, financial tools, PDF generators, and ${BUSINESS_GUIDES.length} educational business guides.`,
         publisher: {
           '@type': 'Organization',
           name: 'RajToolBox Network',
+          url: 'https://www.rajtoolbox.com/',
           founder: {
             '@type': 'Person',
             name: 'Raj Singh Sengar',
@@ -111,7 +113,7 @@ export const HomePage: React.FC = () => {
         },
         potentialAction: {
           '@type': 'SearchAction',
-          target: 'https://rajbusinessbox.online/all-tools?q={search_term_string}',
+          target: `${SITE_DOMAIN}/all-tools?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
       },
@@ -121,7 +123,7 @@ export const HomePage: React.FC = () => {
 
   useSEO({
     title: 'RajBusinessBox – Free Online Business Tools & Calculators',
-    description: `All-in-One Business Toolkit for Startups, Entrepreneurs, Freelancers and Companies. Explore ${PUBLISHED_TOOLS.length} free calculators and generators across 15 categories and 10 countries.`,
+    description: `All-in-One Business Toolkit for Startups, Entrepreneurs, Freelancers and Companies. Explore ${PUBLISHED_TOOLS.length} free calculators and generators across 15 categories and ${BUSINESS_GUIDES.length} business guides.`,
     path: '/',
     structuredData,
   });
@@ -292,58 +294,6 @@ export const HomePage: React.FC = () => {
           </div>
 
           <CategoryCarousel />
-        </section>
-
-        {/* ================================================================= */}
-        {/* 6. INTERNATIONAL COUNTRY SECTION (10 Countries)                   */}
-        {/* ================================================================= */}
-        <section id="explore-by-country" aria-labelledby="countries-home-heading" className="pt-1">
-          <div className="flex items-center justify-between gap-3 mb-3.5">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <Globe className="w-5 h-5 sm:w-6 sm:h-6 text-[#9333EA] shrink-0" aria-hidden="true" />
-              <h2
-                id="countries-home-heading"
-                className="text-lg sm:text-2xl font-extrabold tracking-tight text-[#172554] dark:text-white truncate"
-              >
-                Explore Business Tools by Country
-              </h2>
-            </div>
-            <Link
-              to="/countries"
-              className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#EA580C] dark:text-[#FCD34D] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-5 lg:grid-cols-10 gap-2 sm:gap-2.5">
-            {COUNTRIES.map((country) => {
-              const isSelected = preferredCountry === country.code;
-              return (
-                <Link
-                  key={country.code}
-                  to={country.url}
-                  onClick={() => setPreferredCountry(country.code)}
-                  className={`group flex flex-col items-center justify-center p-2 sm:p-3 rounded-2xl border transition-all duration-150 ${
-                    isSelected
-                      ? 'bg-[#F3E8FF] dark:bg-purple-950/60 border-[#9333EA] shadow-md'
-                      : 'bg-white dark:bg-[#161A33] border-[#E9D5FF] dark:border-slate-700/80 hover:border-[#9333EA] hover:shadow-sm'
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#FAF8FF] dark:bg-[#0B0E1D] border border-[#E9D5FF]/80 dark:border-slate-700 flex items-center justify-center text-xl sm:text-2xl shadow-inner group-hover:scale-105 transition-transform"
-                  >
-                    {country.flag}
-                  </span>
-                  <span className="mt-1.5 text-[10px] sm:text-xs font-bold text-[#172554] dark:text-white truncate max-w-full">
-                    {country.shortName}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
         </section>
 
         {/* ================================================================= */}
@@ -539,6 +489,11 @@ export const HomePage: React.FC = () => {
             </div>
           </section>
         )}
+
+        {/* ================================================================= */}
+        {/* EXPLORE THE RAJTOOLBOX NETWORK (ALL 26 PLATFORMS)                 */}
+        {/* ================================================================= */}
+        <NetworkGrid showHeading showViewAllLink compact />
 
         {/* ================================================================= */}
         {/* 12. LOWER ADVERTISEMENT AREAS (BEFORE FOOTER ONLY)                */}

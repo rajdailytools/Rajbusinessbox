@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Bookmark,
+  BookOpen,
   Globe,
   Grid2x2,
   Heart,
@@ -12,11 +13,12 @@ import {
   Moon,
   Search,
   Sun,
+  User,
   Wrench,
   X,
 } from 'lucide-react';
 import { CATEGORIES_15 } from '../data/categories15';
-import { COUNTRIES } from '../data/countries';
+import { BUSINESS_GUIDES } from '../data/guides';
 import { PUBLISHED_TOOLS } from '../data/tools';
 import { useFavorites } from '../hooks/useFavorites';
 import { Theme } from '../hooks/useTheme';
@@ -98,24 +100,24 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
               </span>
             </Link>
 
-            <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7">
+            <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6">
               <NavLink to="/" end className={navLinkClass}>
                 Home
               </NavLink>
               <NavLink to="/all-tools" className={navLinkClass}>
-                All Tools
+                Tools
               </NavLink>
               <NavLink to="/categories" className={navLinkClass}>
                 Categories
               </NavLink>
-              <NavLink to="/countries" className={navLinkClass}>
-                Countries
+              <NavLink to="/guides/" className={navLinkClass}>
+                Guides
               </NavLink>
-              <NavLink to="/about" className={navLinkClass}>
+              <NavLink to="/about/" className={navLinkClass}>
                 About
               </NavLink>
-              <NavLink to="/contact" className={navLinkClass}>
-                Contact
+              <NavLink to="/saved" className={navLinkClass}>
+                Saved Tools
               </NavLink>
             </nav>
           </div>
@@ -182,9 +184,9 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
             <nav aria-label="Drawer Navigation" className="flex-1 overflow-y-auto p-3 space-y-1">
               {[
                 { to: '/', label: 'Home', icon: Home },
-                { to: '/all-tools', label: `All Business Tools (${PUBLISHED_TOOLS.length})`, icon: Wrench },
-                { to: '/categories', label: `All Categories (${CATEGORIES_15.length})`, icon: Grid2x2 },
-                { to: '/countries', label: `Countries (${COUNTRIES.length})`, icon: Globe },
+                { to: '/all-tools', label: `Tools (${PUBLISHED_TOOLS.length})`, icon: Wrench },
+                { to: '/categories', label: `Categories (${CATEGORIES_15.length})`, icon: Grid2x2 },
+                { to: '/guides/', label: `Guides (${BUSINESS_GUIDES.length})`, icon: BookOpen },
                 { to: '/saved', label: `Saved Tools (${favoritesCount})`, icon: Bookmark },
               ].map((item) => {
                 const Icon = item.icon;
@@ -217,14 +219,28 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
 
               <div className="my-3 border-t border-[#E9D5FF]/70 dark:border-slate-800" />
               <Link
-                to="/about"
+                to="/about/"
                 className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#172554] dark:text-slate-200 hover:bg-[#F3E8FF] dark:hover:bg-[#161A33]"
               >
                 <Info className="w-4 h-4 text-[#64748B]" />
                 <span>About RajBusinessBox</span>
               </Link>
               <Link
-                to="/contact"
+                to="/about-founder/"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#172554] dark:text-slate-200 hover:bg-[#F3E8FF] dark:hover:bg-[#161A33]"
+              >
+                <User className="w-4 h-4 text-[#64748B]" />
+                <span>About Founder</span>
+              </Link>
+              <Link
+                to="/network"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#172554] dark:text-slate-200 hover:bg-[#F3E8FF] dark:hover:bg-[#161A33]"
+              >
+                <Globe className="w-4 h-4 text-[#64748B]" />
+                <span>Explore RajToolBox Network</span>
+              </Link>
+              <Link
+                to="/contact/"
                 className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#172554] dark:text-slate-200 hover:bg-[#F3E8FF] dark:hover:bg-[#161A33]"
               >
                 <Mail className="w-4 h-4 text-[#64748B]" />
